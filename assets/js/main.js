@@ -43,6 +43,7 @@ const modules = [
   smoothScroll,
   typeset,          // before split / statement: they build lines from the layout
   scene,
+  wall,             // before particles: it shows the work/ wall, which the dot field then measures
   particles,
   fit,
   nav,
@@ -66,7 +67,6 @@ const modules = [
   timeline,
   brand,
   work,
-  wall,
 ];
 
 const teardown = [];

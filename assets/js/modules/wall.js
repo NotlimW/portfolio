@@ -76,6 +76,8 @@ export function init(root = document) {
     const zoom = easeInOut(clamp01((progress - ZOOM_START) / (ZOOM_END - ZOOM_START)));
     if (zoom !== shownZoom) {
       wall.style.setProperty("--zoom", zoom.toFixed(4));
+      // At full zoom the fill picture is redrawn at its real size, so it lands sharp.
+      wall.toggleAttribute("data-landed", zoom === 1);
       shownZoom = zoom;
     }
 
@@ -102,6 +104,7 @@ export function init(root = document) {
     frame = 0;
     wall.classList.remove("is-live");
     wall.style.removeProperty("--zoom");
+    wall.removeAttribute("data-landed");
     layers.forEach(({ el }) => el.style.removeProperty("--land"));
     fill?.el.style.removeProperty("--s");
   };
