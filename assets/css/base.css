@@ -155,7 +155,6 @@
      tagging it. */
   .t-label.rail,
   .t-label.footer__bottom,
-  .t-label.media__chip,
   .figures .t-label {
     display: inline;
     padding: 0;
@@ -165,8 +164,6 @@
   }
 
   .t-label.footer__bottom { display: inline-flex; }
-
-  .t-label.media__chip { display: inline-flex; padding: var(--sp-3) var(--sp-4); }
 
   /* Chips sitting on photography take their chrome from the image, not from
      the page ground underneath it. */

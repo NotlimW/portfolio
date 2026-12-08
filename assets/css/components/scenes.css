@@ -211,7 +211,6 @@
     }
     .feature__media > .grid { display: contents; }
     .feature__media .media { grid-column: auto; aspect-ratio: 4 / 5; border-radius: var(--r-md); }
-    .feature__media .media__chip { display: none; }
   }
 
   /* ==========================================================================
@@ -255,25 +254,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  /* ---------------------------------------------------------------------
-     ---- Chip --------------------------------------------------------------
-     A frosted label floating over imagery: something sitting on a picture,
-     where the blur has real content to work with.
-     --------------------------------------------------------------------- */
-  .media__chip {
-    position: absolute;
-    z-index: 2;
-    left: var(--sp-4);
-    bottom: var(--sp-4);
-    padding: var(--sp-3) var(--sp-4);
-    /* A dark scrim, whatever ground the section is on — the chip sits on a
-       photograph, and the photograph could be anything. */
-    --glass-tint: color-mix(in oklab, var(--c-ink) 55%, transparent);
-    --glass-line: color-mix(in oklab, var(--c-white) 22%, transparent);
-    --glass-grain: 0.14;
-    color: var(--c-paper);
   }
 
   /* Anything that drifts inside a clipped frame has to be bigger than the
