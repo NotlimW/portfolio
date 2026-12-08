@@ -98,16 +98,21 @@
     gap: var(--sp-3) var(--sp-12);
   }
 
-  /* A tick across the line, like a mark on a ruler; it turns sun once the
-     line reaches it. */
+  /* A dot at each milestone, turning sun once the line reaches it. A ring in
+     the ground colour opens a gap in the line around it; z-index keeps it
+     above the sun line drawn by .tl::after. */
   .tl__item::before {
     content: "";
     position: absolute;
-    top: 0.6em;
-    left: calc(var(--sp-8) * -1 - 6px);
-    width: 14px;
-    height: 2px;
-    background: color-mix(in oklab, var(--c-sun) calc(var(--on) * 100%), var(--line-strong));
+    z-index: 1;
+    top: 0.4em;
+    left: calc(var(--sp-8) * -1 - 4px);
+    width: 9px;
+    height: 9px;
+    border-radius: var(--r-pill);
+    /* An opaque grey: --line-strong is translucent and would let the line show through. */
+    background: color-mix(in oklab, var(--c-sun) calc(var(--on) * 100%), color-mix(in oklab, var(--text) 22%, var(--bg)));
+    box-shadow: 0 0 0 6px var(--bg);
     transition: background-color var(--d-short) var(--e-micro);
   }
 
