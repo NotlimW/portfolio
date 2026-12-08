@@ -39,7 +39,8 @@
   /* Subheads are set in the body face — the display face belongs to the
      giants only. */
   .row-item__title,
-  .case__title {
+  .sys__name,
+  .reel__name {
     font-family: var(--font-sans);
     font-weight: var(--fw-medium);
     font-variation-settings: normal;

@@ -86,6 +86,48 @@
   }
 
   /* ==========================================================================
+     BODY
+     The section's text and its wall. Stacked on narrow screens; side by side
+     from 64rem, where the text holds still while the wall scrolls past.
+     ========================================================================== */
+
+  .creative-wall__aside {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 36ch;
+    padding-inline: var(--page-inline);
+  }
+
+  /* The headline leads its section, so it sits a step above the compact size. */
+  .creative-wall__aside .t-title-compact { font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.08; }
+
+  @media (max-width: 63.99rem) {
+    .creative-wall__aside { margin-bottom: var(--sp-8); }
+  }
+
+  @media (min-width: 64rem) {
+    .creative-wall__body {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: start;
+    }
+
+    .creative-wall__aside {
+      position: sticky;
+      top: 30vh;
+      /* Starts level with the wall's first frames, not with the drift
+         reserve above them. */
+      margin-top: var(--masonry-col-drift, 150px);
+      padding-inline-end: 0;
+    }
+
+    .creative-wall__body > .creative-wall__grid {
+      --masonry-cols: 3;
+      padding-inline-start: var(--grid-gutter);
+    }
+  }
+
+  /* ==========================================================================
      COLUMN
      One strip, moving at its own rate. --col-speed is assigned by masonry.js
      from a fixed table.

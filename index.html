@@ -351,75 +351,31 @@
   </section>
 
   <!-- ========================================================================
-       WORK · light → the two cases that matter most, at full size
+       CONTENT — the ads, told once, beside the wall that shows them
        ======================================================================== -->
-  <section class="section canvas-host" id="work" data-ground="light">
+  <section class="creative-wall canvas-host" id="work" data-ground="light" data-nav-section="work" aria-labelledby="content-title">
     <canvas class="particles" data-particles aria-hidden="true"></canvas>
+
     <header class="poster-head">
       <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.69" data-bleed="left">
         <span class="line"><span class="t-bleed">Content</span></span>
       </div>
     </header>
 
-    <div class="shell">
-
-      <article class="feature">
-        <div class="feature__caption" data-reveal="stagger">
-          <h2 class="t-title-compact feature__title">Advertising that has to earn its place.</h2>
-          <p class="t-compact muted feature__lede">Static and video ads based on customer research, tested against each other and reworked every month.</p>
-          <div class="case__tags">
-            <span class="t-label accent">Content</span>
-            <span class="t-label">Static</span>
-            <span class="t-label">Motion</span>
-            <span class="t-label">Film</span>
-          </div>
-          <p class="t-body-l muted measure">
-            I make static and video ads from customer research and what people
-            write in their reviews. We test the ideas against each other, and every month
-            we rework them based on what the numbers say. Here the creative is one of
-            the things that moves the results.
-          </p>
-          <p><a class="btn btn--ghost" href="work/#soscale">Read the case <span aria-hidden="true">→</span></a></p>
-        </div>
-
-        <div class="feature__media">
-          <div class="media media--hero" data-reveal="media">
-            <div class="media__image" data-parallax="0.1"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="The Logimark identity across several screens" loading="lazy" decoding="async"></picture></div>
-          </div>
-          <div class="grid grid--tight">
-            <div class="col-6 media media--square" data-reveal="media">
-              <div class="media__image" data-parallax="0.16"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="Editorial layouts from the Friends Agenda site" loading="lazy" decoding="async"></picture></div>
-            </div>
-            <div class="col-6 media media--square" data-reveal="media">
-              <div class="media__image" data-parallax="0.22"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="The Aros Auto site on a laptop" loading="lazy" decoding="async"></picture></div>
-            </div>
-          </div>
-          <div class="media media--wide" data-reveal="media">
-            <div class="media__image" data-parallax="0.12"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="Editorial layouts from the Friends Agenda site" loading="lazy" decoding="async"></picture></div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       CREATIVE WALL · dark — the evidence behind the content case
-       ======================================================================== -->
-<section class="creative-wall canvas-host" data-ground="light" data-nav-section="work" aria-labelledby="creative-wall-title">
-  <canvas class="particles" data-particles aria-hidden="true"></canvas>
-
-    <header class="poster-head poster-head--end">
-      <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.51" data-bleed="right">
-        <span class="line"><span class="t-bleed">Output</span></span>
+    <!-- The text holds still beside the wall on wide screens and lets go
+         when the wall ends. -->
+    <div class="creative-wall__body">
+      <div class="creative-wall__aside" data-reveal="stagger">
+        <h2 class="t-title-compact" id="content-title">Advertising that has to earn its place.</h2>
+        <p class="t-compact muted">Static and video ads based on customer research, tested against each other and reworked every month.</p>
+        <p class="t-body-l muted">
+          I make the ads from customer research and what people write in their
+          reviews. We test the ideas against each other, and every month we
+          rework them based on what the numbers say. Everything on this wall
+          was made to run in a real feed.
+        </p>
       </div>
-      <div class="shell poster-head__band" data-reveal="stagger">
-        <h2 class="t-title-compact" id="creative-wall-title">Most of it never becomes a case study.</h2>
-        <p class="t-compact muted">Static and motion, made for wherever they end up running. No long write-ups here, this stuff is best judged by just looking at it.</p>
-      </div>
-    </header>
 
-  <!-- Edge to edge. No .shell here, deliberately: the wall is the one place on
-       the page that ignores the 1440 grid. -->
   <div class="creative-wall__grid" data-masonry>
 
     <figure class="creative-wall__item" data-plane style="--speed: .06; --ratio: 9 / 16">
@@ -569,113 +525,108 @@
 
 
   </div>
-</section>
-
-
-  <section id="systems" class="section canvas-host" data-ground="light">
-    <canvas class="particles" data-particles aria-hidden="true"></canvas>
-    <header class="poster-head">
-      <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.7" data-bleed="left">
-        <span class="line"><span class="t-bleed">Systems</span></span>
-      </div>
-    </header>
-
-    <div class="shell">
-      <article class="feature feature--flip">
-        <div class="feature__caption" data-reveal="stagger">
-          <h2 class="t-title-compact feature__title">Giving a production team its week back.</h2>
-          <p class="t-compact muted feature__lede">An AI pipeline that generates, versions and resizes creative. It still runs without me sitting next to it.</p>
-          <div class="case__tags">
-            <span class="t-label accent">Systems</span>
-            <span class="t-label">2025</span>
-            <span class="t-label">AI workflow</span>
-            <span class="t-label">Automation</span>
-          </div>
-          <p class="t-body-l muted measure">
-            A pipeline that uses AI to generate, version and resize creative assets. I built
-            it, documented it and handed it over, and the team still runs it on their own.
-          </p>
-          <p><a class="btn btn--ghost" href="work/#ai-production-system">Read the case <span aria-hidden="true">→</span></a></p>
-        </div>
-
-        <div class="feature__media">
-          <div class="media media--hero" data-reveal="media">
-            <div class="media__image" data-parallax="0.1"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="Editorial layouts from the Friends Agenda site" loading="lazy" decoding="async"></picture></div>
-          </div>
-          <div class="media media--tall" data-reveal="media">
-            <div class="media__image" data-parallax="0.14"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="The Aros Auto site on a laptop" loading="lazy" decoding="async"></picture></div>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
 
   <!-- ========================================================================
-       WORK · secondary — brand and web, at a smaller but still generous size
+       SYSTEMS — what the tools do for people, each with its own preview.
+       PLACEHOLDERS: every picture here stands in for a screen recording of a
+       real system. Swap the <picture> for <video autoplay muted loop playsinline>.
        ======================================================================== -->
-  <section id="brand" class="section canvas-host" data-ground="light">
+  <section id="systems" class="section canvas-host" data-ground="light" aria-labelledby="systems-title">
     <canvas class="particles" data-particles aria-hidden="true"></canvas>
     <header class="poster-head poster-head--end">
-      <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.45" data-bleed="right">
-        <span class="line"><span class="t-bleed">Brand</span></span>
+      <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.7" data-bleed="right">
+        <span class="line"><span class="t-bleed">Systems</span></span>
       </div>
       <div class="shell poster-head__band" data-reveal="stagger">
-        <h2 class="t-title-compact">Brand &amp; web</h2>
-        <p class="t-compact muted">Identity and interface work, mostly done start to finish. Research, design and the code that took it live.</p>
+        <h2 class="t-title-compact" id="systems-title">Tools that make the work lighter.</h2>
+        <p class="t-compact muted">I build apps and workflows that colleagues and clients use every day.</p>
       </div>
     </header>
 
     <div class="shell">
+      <div class="sys" data-sys>
+        <ul class="sys__list" role="list" data-reveal="stagger">
+          <li class="sys__item" data-active>
+            <button class="sys__row" type="button" aria-pressed="true">
+              <span class="sys__name">Less manual work</span>
+              <span class="sys__what">Workflows that take the repetitive parts off a team, like the AI pipeline that versions and resizes creative.</span>
+            </button>
+            <div class="sys__thumb"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="Placeholder: the AI production pipeline" loading="lazy" decoding="async"></picture></div>
+          </li>
+          <li class="sys__item">
+            <button class="sys__row" type="button" aria-pressed="false">
+              <span class="sys__name">Things that weren't possible</span>
+              <span class="sys__what">Apps that let colleagues and clients do what used to need a developer, or never got done at all.</span>
+            </button>
+            <div class="sys__thumb"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="Placeholder: an internal app" loading="lazy" decoding="async"></picture></div>
+          </li>
+          <li class="sys__item">
+            <button class="sys__row" type="button" aria-pressed="false">
+              <span class="sys__name">Features we didn't have</span>
+              <span class="sys__what">New functions built straight into the tools we already use, so nobody has to wait for someone else to make them.</span>
+            </button>
+            <div class="sys__thumb"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="Placeholder: a feature built into an existing tool" loading="lazy" decoding="async"></picture></div>
+          </li>
+        </ul>
 
-      <div class="work">
-        <article class="case">
-          <a class="case__link" href="work/aros-auto/"><span class="sr-only">Aros Auto case study</span></a>
-          <div class="media media--hero case__media" data-reveal="media">
-            <picture>
-              <source srcset="assets/media/aros-auto.webp" type="image/webp">
-              <img src="assets/media/aros-auto.jpg" alt="The Aros Auto site shown across desktop and mobile mockups" width="1800" height="1350"
-                   loading="lazy" decoding="async" data-parallax="0.12">
-            </picture>
-          </div>
-          <div class="stack-3">
-            <div class="case__tags" data-reveal="fade">
-              <span class="t-label accent">Brand &amp; web</span>
-              <span class="t-label">2025</span>
-              <span class="t-label">Art direction</span>
-              <span class="t-label">UX</span>
-            </div>
-            <h3 class="case__title" data-reveal="lines">Aros Auto <span class="case__arrow" aria-hidden="true">→</span></h3>
-            <p class="t-small muted measure" data-reveal="fade">
-              A dealership site that was drowning in its own content. It got a new identity, a
-            bento style layout and fifty pages the marketing team keeps up to date on its own.
-            </p>
-          </div>
-        </article>
+        <div class="sys__stage" data-reveal="media" aria-hidden="true">
+          <div class="sys__shot" data-active><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="sys__shot"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="sys__shot"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <article class="case">
-          <a class="case__link" href="work/#logimark"><span class="sr-only">Logimark case study</span></a>
-          <div class="media media--hero case__media" data-reveal="media">
-            <picture>
-              <source srcset="assets/media/logimark.webp" type="image/webp">
-              <img src="assets/media/logimark.jpg" alt="The Logimark identity and site shown across several screens" width="1800" height="1350"
-                   loading="lazy" decoding="async" data-parallax="0.12">
-            </picture>
-          </div>
-          <div class="stack-3">
-            <div class="case__tags" data-reveal="fade">
-              <span class="t-label accent">Brand &amp; web</span>
-              <span class="t-label">2025</span>
-              <span class="t-label">Art direction</span>
-              <span class="t-label">UX</span>
-            </div>
-            <h3 class="case__title" data-reveal="lines">Logimark <span class="case__arrow" aria-hidden="true">→</span></h3>
-            <p class="t-small muted measure" data-reveal="fade">
-              “Flat and anonymous” is how the client described their old look. Nine rounds
-            later, they have an identity built around the markings they put on things for a living.
-            </p>
-          </div>
-        </article>
+
+  <!-- ========================================================================
+       BRAND & WEB — one thread from identity to website. Panels widen on
+       hover or focus. PLACEHOLDERS: swap each <picture> for the brand's own
+       film or stills.
+       ======================================================================== -->
+  <section id="brand" class="section canvas-host" data-ground="light" aria-labelledby="brand-title">
+    <canvas class="particles" data-particles aria-hidden="true"></canvas>
+    <header class="poster-head">
+      <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.45" data-bleed="left">
+        <span class="line"><span class="t-bleed">Brand</span></span>
+      </div>
+    </header>
+
+    <div class="shell">
+      <div class="thread-intro" data-reveal="stagger">
+        <h2 class="t-title-compact" id="brand-title">One thread, from logo to website.</h2>
+        <p class="t-body-l muted">
+          I like to put the message into the design itself. Then I carry it
+          through a design system and out onto the website, so everything a
+          brand says looks and sounds like one voice.
+        </p>
+      </div>
+
+      <div class="reel" data-reveal="media">
+        <a class="reel__panel" href="work/aros-auto/">
+          <div class="reel__media"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <span class="reel__info">
+            <span class="reel__name">Aros Auto <span aria-hidden="true">→</span></span>
+            <span class="reel__what">A new identity carried into a design system and a fifty page site the team runs on its own.</span>
+          </span>
+        </a>
+        <a class="reel__panel" href="work/#logimark">
+          <div class="reel__media"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <span class="reel__info">
+            <span class="reel__name">Logimark <span aria-hidden="true">→</span></span>
+            <span class="reel__what">An identity built around the markings the client puts on things for a living.</span>
+          </span>
+        </a>
+        <a class="reel__panel" href="work/">
+          <div class="reel__media"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <span class="reel__info">
+            <span class="reel__name">Friends Agenda <span aria-hidden="true">→</span></span>
+            <span class="reel__what">Editorial layouts and a site that read like the same magazine.</span>
+          </span>
+        </a>
       </div>
 
       <p class="work__more" data-reveal="fade">

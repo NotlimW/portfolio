@@ -1,64 +1,14 @@
 /* ==========================================================================
-   CASE CARDS
+   CASE TAGS AND THE ARCHIVE LINK
    ========================================================================== */
 @layer components {
 
-  .work { display: grid; gap: var(--sp-24); }
-
-  /* The link to the full archive, under the last case. */
+  /* The link to the full archive, under the last work section. */
   .work__more { margin-top: var(--sp-16); }
-
-  @media (min-width: 64rem) {
-    .work {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--sp-24) var(--grid-gutter);
-    }
-
-    /* Neither case sits in a "column". */
-    .case:nth-child(odd)  { grid-column: 1 / span 6; }
-    .case:nth-child(even) { grid-column: 8 / span 5; margin-top: var(--sp-32); }
-  }
-
-  /* minmax(0, 1fr), not the implicit `auto`. */
-  .case {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-6);
-  }
-
-  .case__media { position: relative; min-width: 0; }
-
-  /* The pictures carry no .case__img class, so the rule above never landed.
-     `scale` rather than transform: parallax.js owns the image's transform. */
-  .case__media img { transition: scale 0.9s var(--e-reveal); }
-  .case:hover .case__media[data-inview="true"] img,
-  .case:hover .case__media:not([data-reveal]) img { scale: 1.04; }
 
   .case__tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-2) var(--sp-4);
   }
-
-  .case__title {
-    font-size: var(--fs-h3);
-    line-height: var(--lh-heading);
-    letter-spacing: var(--tr-heading);
-    font-weight: var(--fw-medium);
-  }
-
-  /* The whole card is the click target. */
-  .case__link {
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-raised);
-  }
-
-  .case__arrow {
-    display: inline-block;
-    transition: transform var(--d-short) var(--e-micro);
-  }
-
-  .case:hover .case__arrow { transform: translateX(4px); }
 }

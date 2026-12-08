@@ -158,7 +158,6 @@
     :root [data-parallax],
     :root .creative-wall__col,
     :root .creative-wall__frame,
-    :root .creative-wall__media,
-    :root .case__media img { will-change: auto; }
+    :root .creative-wall__media { will-change: auto; }
   }
 }

@@ -1,0 +1,264 @@
+/* ==========================================================================
+   SHOWCASE — the Systems list and the Brand reel on the home page
+   Two different shapes on purpose, so the work sections don't repeat one
+   template.
+   ========================================================================== */
+@layer components {
+
+  /* ==========================================================================
+     SYSTEMS
+     A short list beside one preview. Pointing at a row (or tabbing to it)
+     swaps the preview; sys.js keeps the last one chosen.
+     ========================================================================== */
+
+  .sys {
+    display: grid;
+    gap: var(--sp-12);
+  }
+
+  .sys__list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .sys__item { border-bottom: 1px solid var(--line); }
+
+  .sys__row {
+    display: grid;
+    gap: var(--sp-2);
+    width: 100%;
+    padding-block: var(--sp-6);
+    text-align: start;
+    color: var(--text-muted);
+    transition: color var(--d-micro) var(--e-micro);
+  }
+
+  .sys__name {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tr-heading);
+  }
+
+  .sys__what {
+    max-width: var(--measure-tight);
+    font-size: var(--fs-small);
+    line-height: var(--lh-body);
+  }
+
+  .sys__item[data-active] .sys__row,
+  .sys__row:hover { color: var(--text); }
+
+  .sys__row:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: var(--sp-1);
+  }
+
+  /* Phones and tablets: every row carries its own picture, no stage. */
+  .sys__thumb {
+    overflow: clip;
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--sp-6);
+    border-radius: var(--r-md);
+    background: var(--bg-warm);
+  }
+
+  .sys__thumb img,
+  .sys__shot img,
+  .sys__shot video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sys__stage { display: none; }
+
+  @media (max-width: 63.99rem) {
+    .sys__row { color: var(--text); }
+  }
+
+  @media (min-width: 64rem) {
+    .sys {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--sp-16);
+      align-items: center;
+    }
+
+    .sys__thumb { display: none; }
+
+    .sys__stage {
+      display: block;
+      position: relative;
+      overflow: clip;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-lg);
+      background: var(--bg-warm);
+    }
+
+    /* A crossfade with a small settle: the new shot arrives a touch large
+       and comes to rest, the old one simply fades. */
+    .sys__shot {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.03);
+      transition:
+        opacity var(--d-short) var(--e-micro),
+        transform var(--d-reveal) var(--e-reveal);
+    }
+
+    .sys__shot[data-active] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sys__shot { transform: none; }
+  }
+
+  /* ==========================================================================
+     BRAND · intro
+     ========================================================================== */
+
+  .thread-intro {
+    display: grid;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-12);
+  }
+
+  .thread-intro p { max-width: 60ch; }
+
+  @media (min-width: 64rem) {
+    .thread-intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      column-gap: var(--sp-16);
+      align-items: start;
+    }
+  }
+
+  /* ==========================================================================
+     BRAND · reel
+     One panel per brand. The one being pointed at (or focused) widens; the
+     first is wide until anything else is chosen.
+     ========================================================================== */
+
+  .reel {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .reel__panel {
+    position: relative;
+    display: block;
+    overflow: clip;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    background: var(--bg-warm);
+    color: var(--c-paper);
+  }
+
+  .reel__media {
+    position: absolute;
+    inset: 0;
+    transition: transform var(--d-reveal) var(--e-reveal);
+  }
+
+  .reel__media img,
+  .reel__media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* A scrim only under the text, so the work keeps its own colours. */
+  .reel__panel::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to top, color-mix(in oklab, var(--c-ink) 70%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  .reel__info {
+    position: absolute;
+    z-index: 1;
+    inset: auto var(--sp-6) var(--sp-6);
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .reel__name {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tr-heading);
+    white-space: nowrap;
+  }
+
+  .reel__what {
+    max-width: 40ch;
+    font-size: var(--fs-small);
+    line-height: var(--lh-body);
+    color: color-mix(in oklab, var(--c-paper) 82%, transparent);
+  }
+
+  .reel__panel:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: var(--sp-1);
+  }
+
+  /* Wide screens with a pointer: panels side by side, widening on choice. */
+  @media (min-width: 64rem) and (hover: hover) {
+    .reel {
+      display: flex;
+      height: clamp(26rem, 62vh, 40rem);
+    }
+
+    .reel__panel {
+      flex: 1 1 0;
+      min-width: 0;
+      aspect-ratio: auto;
+      transition: flex-grow var(--d-panel) var(--e-overlay);
+    }
+
+    .reel__panel:first-child,
+    .reel__panel:is(:hover, :focus-visible) { flex-grow: 3.2; }
+
+    .reel:has(.reel__panel:is(:hover, :focus-visible)) .reel__panel:not(:is(:hover, :focus-visible)) {
+      flex-grow: 1;
+    }
+
+    /* The description shows only in the open panel. */
+    .reel__what {
+      opacity: 0;
+      translate: 0 var(--sp-2);
+      transition:
+        opacity var(--d-micro) var(--e-micro),
+        translate var(--d-micro) var(--e-micro);
+    }
+
+    .reel__panel:first-child .reel__what,
+    .reel__panel:is(:hover, :focus-visible) .reel__what {
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: 0.18s;
+    }
+
+    .reel:has(.reel__panel:is(:hover, :focus-visible)) .reel__panel:not(:is(:hover, :focus-visible)) .reel__what {
+      opacity: 0;
+      translate: 0 var(--sp-2);
+      transition-delay: 0s;
+    }
+
+    .reel__panel:hover .reel__media { transform: scale(1.025); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel__panel,
+    .reel__media,
+    .reel__what { transition: none; }
+    .reel__panel:hover .reel__media { transform: none; }
+  }
+}
