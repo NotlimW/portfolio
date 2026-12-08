@@ -98,17 +98,16 @@
     gap: var(--sp-3) var(--sp-12);
   }
 
-  /* The node on the line. */
+  /* A tick across the line, like a mark on a ruler; it turns sun once the
+     line reaches it. */
   .tl__item::before {
     content: "";
     position: absolute;
-    top: 0.35em;
-    left: calc(var(--sp-8) * -1 - 4.5px);
-    width: 10px;
-    height: 10px;
-    border-radius: var(--r-pill);
-    background: color-mix(in oklab, var(--c-sun) calc(var(--on) * 100%), var(--bg));
-    border: 2px solid var(--c-sun);
+    top: 0.6em;
+    left: calc(var(--sp-8) * -1 - 6px);
+    width: 14px;
+    height: 2px;
+    background: color-mix(in oklab, var(--c-sun) calc(var(--on) * 100%), var(--line-strong));
     transition: background-color var(--d-short) var(--e-micro);
   }
 

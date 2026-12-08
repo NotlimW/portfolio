@@ -434,7 +434,6 @@
   .bb-demo--lines i:nth-child(2) { background: var(--line); }
   .bb-demo--glass { background: var(--c-ink); }
   .bb-demo--glass .glass { padding: var(--sp-3) var(--sp-6); color: var(--c-paper); }
-  .bb-demo--em span { font-size: var(--fs-h2); font-weight: var(--fw-medium); }
 
   .bb-illo { display: grid; gap: var(--sp-4); }
   @media (min-width: 48rem) { .bb-illo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

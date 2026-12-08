@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-08T10:13:37.167Z",
         "reason": "Claude triage: static scan reads every role as 16px because sizes come from tokens and fit.js; the live page scan of localhost:5173 does not flag it (giant display words, t-title headings)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T10:36:44.962Z",
+        "reason": "Claude triage: static scan reads every role as 16px because heading sizes come from the t-title tokens; same false positive as index.html"
       }
     ]
   }

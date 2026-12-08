@@ -146,15 +146,6 @@
 
   .t-label.accent { color: var(--text); }
 
-  .t-label.accent::before {
-    content: "";
-    flex: none;
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    background: var(--c-sun);
-  }
-
   /* ---------------------------------------------------------------------
      ---- Bare label ----------------------------------------------------------
      The same type without the chrome, for the places where a chip would be a
@@ -162,7 +153,6 @@
      --------------------------------------------------------------------- */
   /* A caption under a statistic is describing the number above it, not
      tagging it. */
-  .t-label.row-item__n,
   .t-label.rail,
   .t-label.footer__bottom,
   .t-label.media__chip,
@@ -185,7 +175,7 @@
     border-color: color-mix(in oklab, var(--c-white) 32%, transparent);
   }
 
-  /* The signature: exactly one word per headline, picked out in the sun. */
+  /* The signature: one serif word a page, in the footer's sign-off. */
   .em {
     /* Instrument Serif runs small next to a grotesk; the bump puts its
        x-height on the same line. */
@@ -196,20 +186,9 @@
     letter-spacing: 0;
     font-variation-settings: normal;
     color: var(--text);
-    background-image: linear-gradient(var(--c-sun), var(--c-sun));
-    background-repeat: no-repeat;
-    background-size: 100% 0.5em;
-    background-position: 0 88%;
-    padding-inline: 0.06em;
-    margin-inline: -0.06em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
   }
 
-  [data-ground="dark"] .em {
-    color: var(--c-sun);
-    background-image: none;
-  }
+  [data-ground="dark"] .em { color: var(--c-sun); }
 
   .muted { color: var(--text-muted); }
   .faint { color: var(--text-faint); }

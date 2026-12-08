@@ -122,14 +122,6 @@
     color: var(--text);
   }
 
-  .process__n {
-    font-family: var(--font-sans);
-    font-size: var(--fs-label);
-    font-weight: var(--fw-regular);
-    letter-spacing: 0;
-    color: var(--text-muted);
-  }
-
   .process__rule {
     width: 1.75em;
     height: 1.5px;
@@ -239,11 +231,9 @@
     }
 
     .capabilities .row-item {
-      grid-template-columns: 3rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       row-gap: var(--sp-2);
     }
-
-    .capabilities .row-item__note { grid-column: 2; }
 
     /* In two columns, the first pair carries the list's top rule. */
     .capabilities .row-item:nth-child(-n + 2) { border-top: 1px solid var(--line); }

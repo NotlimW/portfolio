@@ -169,24 +169,6 @@
   .hero__meta dd { color: var(--text); white-space: nowrap; }
 
   /* The live dot marks the one reading that is a status, not a fact. */
-  .hero__meta > div:first-child dd::before {
-    content: "";
-    display: inline-block;
-    width: 0.5em;
-    height: 0.5em;
-    margin-right: 0.5em;
-    border-radius: var(--r-pill);
-    background: var(--c-accent);
-    vertical-align: 0.08em;
-    /* A few beats to say "now", then it rests. */
-    animation: hero-live 3.2s var(--e-micro) 3;
-  }
-
-  @keyframes hero-live {
-    0%, 68%, 100% { opacity: 1; }
-    80%           { opacity: 0.25; }
-  }
-
   @keyframes hero-fade {
     from { opacity: 0; }
     to   { opacity: 1; }
@@ -242,7 +224,6 @@
     .hero__shade,
     .hero__word .g,
     .hero__inner { animation: none; }
-    .hero__meta > div:first-child dd::before { animation: none; opacity: 1; }
   }
 }
 
