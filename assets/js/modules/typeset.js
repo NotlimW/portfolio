@@ -9,11 +9,12 @@
  *
  * Runs before split.js and statement.js, so the lines they build from the
  * layout already respect it. Only plain running text is touched: the
- * giants, labels, tags, logos and anything inside SVG are left alone.
+ * giants, labels, tags, logos, list rows and anything inside SVG are left
+ * alone.
  */
 
 const TARGETS = "main p, main li, main dd, main h2, main h3, footer p, footer h2";
-const SKIP = "[data-fit], [aria-hidden='true'], .t-label, .case__tags, .logo, nav, svg, button";
+const SKIP = "[data-fit], [data-preview], [aria-hidden='true'], .t-label, .case__tags, .logo, nav, svg, button";
 const TIE = 2;          // spaces to tie, counted from the end: 2 = last three words
 const MIN_WORDS = 6;    // shorter than this and the line is usually whole anyway
 

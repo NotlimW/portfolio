@@ -15,8 +15,8 @@ with `404.html`, the same way the production host does.
 
 ## Shared parts
 
-The head, topbar, menu and footer live once, in `partials/`. Each page
-holds a copy between markers:
+The head, topbar, menu, footer, client logos and project carousel live
+once, in `partials/`. Each page holds a copy between markers:
 
 ```html
 <!-- include: footer -->
@@ -36,8 +36,9 @@ no build step. `<!-- include: topbar variant="light" -->` gives a page the
 light topbar, and the current page's topbar link gets `aria-current`.
 
 Write links and assets root-absolute (`/about/`, `/assets/…`). The build
-rewrites each into a path relative to its page, so the site works at a
-domain root and under a sub-path like `notlimw.github.io/portfolio/`.
+rewrites each `href`, `src`, `data-preview` and `data-image` into a path
+relative to its page, so the site works at a domain root and under a
+sub-path like `notlimw.github.io/portfolio/`.
 `404.html` is served at any depth, so it sets a `<base>` for the site root
 from its own head script instead.
 
@@ -45,12 +46,13 @@ from its own head script instead.
 
 ```
 build.js                Copies partials/ into the pages
-partials/               head, topbar, menu, footer
+partials/               head, topbar, menu, footer, client logos, project carousel
 
 index.html              Home
+work/                   All projects, filterable
+work/aros-auto/         Case study
 about/                  About me
 contact/                Contact
-work/aros-auto/         Case study
 brand/                  Brand book (linked from the footer tagline)
 404.html                Not found
 
@@ -111,6 +113,9 @@ attributes, never by layout classes, and do nothing on a page without them.
 | `data-projects` | `projects.js` runs the WebGL project carousel |
 | `data-ai-flow` | `ai-flow.js` drives the AI drawings |
 | `data-brand` | `brand.js` reads the tokens into the brand book |
+| `data-work`, `data-filter` | `work.js` filters the index on work/, kept in `?filter=` |
+| `data-wall` | `wall.js` gathers the pictures under the work/ hero into a collage, then zooms it to full screen |
+| `data-preview` | `preview.js` shows a row's picture beside the pointer |
 
 Scroll handlers read all layout first and write afterwards, and they write a
 custom property only when its value changes.

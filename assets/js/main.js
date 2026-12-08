@@ -32,6 +32,8 @@ import * as cursor from "./modules/cursor.js";
 import * as copy from "./modules/copy.js";
 import * as timeline from "./modules/timeline.js";
 import * as brand from "./modules/brand.js";
+import * as work from "./modules/work.js";
+import * as wall from "./modules/wall.js";
 import * as counter from "./modules/counter.js";
 import * as track from "./modules/track.js";
 import { scrollTo } from "./modules/smooth-scroll.js";
@@ -63,6 +65,8 @@ const modules = [
   copy,
   timeline,
   brand,
+  work,
+  wall,
 ];
 
 const teardown = [];
@@ -94,6 +98,15 @@ function boot() {
     destination.setAttribute("tabindex", "-1");
     destination.focus({ preventScroll: true });
   });
+
+  // Arriving on /page/#id: the browser jumps before the giants are sized, so
+  // the jump is redone once the page has settled, with the same offset.
+  const arrival = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (arrival) {
+    const land = () => scrollTo(arrival, { immediate: true });
+    if (document.readyState === "complete") requestAnimationFrame(land);
+    else window.addEventListener("load", land, { once: true });
+  }
 
   document.documentElement.dataset.ready = "true";
 }

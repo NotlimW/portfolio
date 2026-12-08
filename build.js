@@ -3,8 +3,9 @@
  *
  *   node build.js
  *
- * The head, topbar, menu and footer are written once, in partials/, and
- * copied into each page between a pair of markers:
+ * The head, topbar, menu, footer, client logos and project carousel are
+ * written once, in partials/, and copied into each page between a pair of
+ * markers:
  *
  *   <!-- include: footer -->
  *   …replaced on every build…
@@ -31,6 +32,7 @@ const ROOT = __dirname;
 const PARTIALS = path.join(ROOT, "partials");
 const PAGES = [
   "index.html",
+  "work/index.html",
   "about/index.html",
   "contact/index.html",
   "work/aros-auto/index.html",
@@ -58,11 +60,11 @@ function render(name, attrs, page) {
   return html;
 }
 
-/** Turns href="/x" and src="/x" into paths relative to the page. */
+/** Turns href, src, data-preview and data-image paths ("/x") into paths relative to the page. */
 function relativize(html, page) {
   const depth = page.split("/").length - 1;
   const up = "../".repeat(depth);
-  return html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g, (m, attr, rest) => {
+  return html.replace(/\b(href|src|data-preview|data-image)="\/(?!\/)([^"]*)"/g, (m, attr, rest) => {
     const to = depth ? up + rest : rest || "./";
     return `${attr}="${to}"`;
   });
