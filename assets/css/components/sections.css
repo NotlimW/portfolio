@@ -122,11 +122,8 @@
     color: var(--text);
   }
 
-  .process__rule {
-    width: 1.75em;
-    height: 1.5px;
-    background: var(--c-accent);
-  }
+  .process__out { color: var(--text); }
+  .process__out span { color: var(--text-muted); margin-right: 0.5em; }
 
   .process__title {
     font-family: var(--font-sans);
@@ -137,8 +134,6 @@
     text-wrap: balance;
   }
 
-  .process__out { color: var(--text); }
-  .process__out span { color: var(--text-muted); margin-right: 0.5em; }
 
   /* The pinned sideways track: always on desktop, and on phones too unless
      the visitor asked for less motion (then the steps simply stack). */
