@@ -46,8 +46,8 @@
   /* The rows step aside for the picture: the hovered title nudges right,
      the rest dim, so the list reads as a menu you are choosing from. */
   .rows:hover .row-item { opacity: 0.38; }
-  .rows:hover .row-item:hover { opacity: 1; padding-left: var(--sp-4); }
-  .row-item { transition: opacity var(--d-short) var(--e-micro), padding-left var(--d-short) var(--e-attitude); }
+  .rows:hover .row-item:hover { opacity: 1; }
+  .row-item { transition: opacity var(--d-short) var(--e-micro); }
 
   /* While a picture follows the pointer it IS the cursor: the dot steps
      aside rather than hovering over the picture's edge. */

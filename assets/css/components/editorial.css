@@ -40,15 +40,18 @@
     align-items: baseline;
     padding-block: var(--sp-6);
     border-bottom: 1px solid var(--line);
-    transition: padding-left var(--d-short) var(--e-micro);
   }
+
+  /* The content steps right on hover; the rule underneath stays put.
+     A translate, so the row never relays out. */
+  .row-item > * { transition: translate var(--d-short) var(--e-micro); }
 
   @media (min-width: 48rem) {
     .row-item {
       grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr);
       padding-block: var(--sp-8);
     }
-    .row-item:hover { padding-left: var(--sp-4); }
+    .row-item:hover > * { translate: var(--sp-4) 0; }
   }
 
   .row-item__n { color: var(--c-accent-text); }

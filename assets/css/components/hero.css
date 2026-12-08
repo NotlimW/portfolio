@@ -162,7 +162,8 @@
     gap: var(--sp-3);
   }
 
-  .hero__meta dt { color: var(--text-faint); }
+  /* Muted rather than faint: these sit on the photograph. */
+  .hero__meta dt { color: var(--text-muted); }
   /* One line each — the Work list read as broken when it wrapped onto a
      second line. The block may run wider than the sentence above it. */
   .hero__meta dd { color: var(--text); white-space: nowrap; }
@@ -177,7 +178,8 @@
     border-radius: var(--r-pill);
     background: var(--c-accent);
     vertical-align: 0.08em;
-    animation: hero-live 3.2s var(--e-micro) infinite;
+    /* A few beats to say "now", then it rests. */
+    animation: hero-live 3.2s var(--e-micro) 3;
   }
 
   @keyframes hero-live {
