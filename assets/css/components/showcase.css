@@ -208,19 +208,7 @@
     --k: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
   }
 
-  .sc-formats img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 49.5% 50%;
-  }
-
-  .sc-formats > img {
-    opacity: calc(1 - var(--k) * 0.82);
-    transform: scale(calc(1.12 - var(--t) * 0.12));
-  }
+  .sc-formats > .ad-brew { opacity: calc(1 - var(--k) * 0.82); }
 
   .sc-format {
     position: absolute;
@@ -230,7 +218,7 @@
     height: var(--h);
     overflow: clip;
     border-radius: var(--r-lg);
-    opacity: calc(var(--l) * 5);
+    opacity: calc(var(--l) * 14);
     transform:
       translate(
         calc(-50% + var(--x) * var(--k)),
@@ -262,6 +250,68 @@
     .sc-format--wide { --w: 70cqmin;   --h: 39.4cqmin; --x: 52cqmin; --y: 0cqmin; }
   }
 
+  /* A coffee ad that lays itself out for the box it is in. */
+  .sys__scene {
+    --brew-ground: #1D4234;
+    --brew-sun: #FFC93C;
+    --brew-cream: #FBF1DF;
+    --brew-coffee: #35190F;
+    --brew-crema: #8A5230;
+  }
+
+  .ad-defs { position: absolute; }
+
+  .ad-brew {
+    container-type: size;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    background: var(--brew-ground);
+    color: var(--brew-cream);
+  }
+
+  .ad-brew svg {
+    --size: 122cqw;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: var(--size);
+    height: var(--size);
+    /* Comes up with the stage, and the handle turns as you scroll. */
+    transform:
+      translate(-50%, calc(-58% + (1 - var(--open)) * 30%))
+      rotate(calc(-70deg + var(--t) * 60deg));
+  }
+
+  .ad-brew p,
+  .ad-brew small { position: absolute; left: 7cqw; }
+
+  .ad-brew p {
+    top: 7cqw;
+    font-size: 23cqw;
+    font-weight: var(--fw-medium);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .ad-brew small { top: 55cqw; font-size: 5.4cqw; line-height: 1; }
+
+  /* Towards square: the cup moves into the corner. */
+  @container (min-aspect-ratio: 7 / 10) {
+    .ad-brew svg { --size: 104cqw; left: 74%; }
+    .ad-brew p { font-size: 19cqw; }
+    .ad-brew small { top: 46cqw; font-size: 4cqw; }
+  }
+
+  /* Landscape: words left, cup right. */
+  @container (min-aspect-ratio: 13 / 10) {
+    .ad-brew svg { --size: 132cqh; left: 77%; }
+    .ad-brew p,
+    .ad-brew small { left: 7cqh; }
+    .ad-brew p { top: 7cqh; font-size: 25cqh; }
+    .ad-brew small { top: 58cqh; font-size: 5cqh; }
+  }
+
   /* ---- Two comments on an ad, then the next version of it. */
   .sc-notes {
     --a: clamp(0, calc((var(--t) - 0.1) * 8), 1);
@@ -283,22 +333,34 @@
     background: var(--c-white);
   }
 
-  .sc-ad img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 0;
+  /* A run poster: track lanes around a setting sun. */
+  .sc-ad {
+    --lane-6: #1B3A8F;
+    --lane-5: #2450B4;
+    --lane-4: #3A6BD0;
+    --lane-3: #5C8BE2;
+    --lane-2: #8BB0F0;
+    --lane-1: #BDD3F8;
+    --lane-sun: #F2F6FF;
+    background: #12256B;
+    color: #F2F6FF;
   }
 
+  .sc-ad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .sc-ad p,
+  .sc-ad small { position: absolute; left: 4cqmin; }
+
   .sc-ad p {
-    position: absolute;
-    inset: 4cqmin auto auto 4cqmin;
-    z-index: 1;
-    font-size: 4.4cqmin;
-    font-weight: var(--fw-medium);
-    line-height: 1;
-    letter-spacing: var(--tr-heading);
+    top: 4.4cqmin;
+    font-family: var(--font-display);
+    font-size: 6cqmin;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
+
+  .sc-ad small { top: 17.4cqmin; font-size: max(0.625rem, 1.9cqmin); line-height: 1.2; }
 
   /* The first version steps back as the second lands on it. */
   .sc-ad--1 {
@@ -309,16 +371,20 @@
     transform: translate(-50%, calc(-50% + (1 - var(--k)) * 110cqh));
   }
 
-  .sc-ad--2 p { font-size: 8.4cqmin; }
-
-  .sc-ad--2::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--c-sun);
-    mix-blend-mode: multiply;
-    opacity: 0.4;
+  .sc-ad--2 {
+    --lane-6: #A3262B;
+    --lane-5: #CB3A26;
+    --lane-4: #E9582A;
+    --lane-3: #F57F31;
+    --lane-2: #FBA83F;
+    --lane-1: #FFCB5C;
+    --lane-sun: #FFF0BF;
+    background: #6E1729;
+    color: #FFF0BF;
   }
+
+  .sc-ad--2 p { font-size: 12.4cqmin; }
+  .sc-ad--2 small { top: 29.6cqmin; }
 
   .sc-note {
     position: absolute;
