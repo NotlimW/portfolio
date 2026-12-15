@@ -71,9 +71,9 @@
     /* The halftone field reads its colour and weight from CSS. */
     --particle-ink:            23, 18, 14;
     --particle-dot-min:        0.9;
-    --particle-dot-max:        2.0;
+    --particle-dot-max:        1.7;
     --particle-dot-alpha:      0.24;  /* at rest, out at the edges  */
-    --particle-dot-alpha-near: 0.57;  /* directly under the cursor  */
+    --particle-dot-alpha-near: 0.46;  /* directly under the cursor  */
     --particle-tint:           0.7;   /* how far toward the accent  */
 
     /* ---------------------------------------------------------------------
@@ -344,7 +344,7 @@
 
     --particle-ink:            23, 18, 14;
     --particle-dot-alpha:      0.24;
-    --particle-dot-alpha-near: 0.57;
+    --particle-dot-alpha-near: 0.46;
     --particle-accent:         242, 206, 0;
 
     background: var(--bg);
