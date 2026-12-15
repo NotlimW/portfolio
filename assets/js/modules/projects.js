@@ -32,7 +32,7 @@ const GAP = 0.24;
 const STEP = CARD_W + GAP;
 const VIEW = 8;            // camera distance in front of the band
 const CORNER = 0.13;       // corner radius, world units
-const GLOW = 0.7;          // room around each card for its hover glow
+const GLOW = 0.7;          // room around each card for its hover shadow
 const ZOOM = 1.16;         // how far the picture is zoomed in, for room to slide
 const EASE = 0.058;        // how quickly the band catches the scroll — low = glides
 const RISE = 0.22;         // how quickly the swell answers speed
@@ -153,17 +153,13 @@ function paintOverlay(item, title, index, total) {
 
   if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-  // Head, left: the label the site uses — a small sun dot, then the tags.
+  // Head, left: the tags.
   const label = Math.round(u * (PORTRAIT ? 0.075 : 0.042));
   ctx.textBaseline = "middle";
   const headY = pad + label * 0.55;
-  ctx.fillStyle = onSun ? ink : sun;
-  ctx.beginPath();
-  ctx.arc(pad + label * 0.22, headY, label * 0.2, 0, Math.PI * 2);
-  ctx.fill();
   ctx.fillStyle = fg;
   ctx.font = `500 ${label}px "Plus Jakarta Sans", sans-serif`;
-  ctx.fillText(item.dataset.tags || "", pad + label * 0.75, headY);
+  ctx.fillText(item.dataset.tags || "", pad, headY);
 
   // Head, right: the index, in mono.
   ctx.textAlign = "right";
@@ -327,7 +323,7 @@ const fragment = /* glsl */ `
   uniform float uCorner;
   uniform float uShift;    // how far the picture has slid inside its frame
   uniform float uHover;    // 0 … 1, eased, while the pointer is on this card
-  uniform vec3 uSun;
+  uniform vec3 uInk;
   uniform float uReady;
   varying vec2 vUv;
   varying float vFade;
@@ -338,7 +334,7 @@ const fragment = /* glsl */ `
   }
 
   void main() {
-    // The plane is larger than the card by GLOW on every side, so the glow
+    // The plane is larger than the card by GLOW on every side, so the shadow
     // has somewhere to fall. cuv is the card's own 0 … 1.
     vec2 full = uSize + 2.0 * ${GLOW.toFixed(3)};
     vec2 p = (vUv - 0.5) * full;
@@ -356,12 +352,13 @@ const fragment = /* glsl */ `
     vec4 over = texture2D(uOverlay, cuv);
     color = mix(color, over.rgb, over.a);
 
-    // Hover: a soft, warm glow behind the card, falling off outside it.
-    float outside = max(d, 0.0);
-    float glow = exp(-outside / 0.12) * (1.0 - card) * uHover * 0.16;
+    // Hover: a plain soft shadow, a little below the card.
+    float below = roundBox(p + vec2(0.0, 0.12), uSize * 0.5 - 0.08, uCorner);
+    float shadow = 1.0 - smoothstep(-0.12, 0.4, below);
+    shadow *= shadow * (1.0 - card) * uHover * 0.3;
 
-    vec3 rgb = mix(uSun, color, card);
-    float alpha = max(card, glow);
+    vec3 rgb = mix(uInk, color, card);
+    float alpha = max(card, shadow);
     gl_FragColor = vec4(rgb, alpha * vFade * uReady);
     #include <colorspace_fragment>
   }
@@ -428,7 +425,7 @@ function build() {
         uEdge: { value: edge },
         uShift: { value: 0 },
         uHover: { value: 0 },
-        uSun: { value: new THREE.Color(cssVar("--c-sun") || "#FFD900").convertSRGBToLinear() },
+        uInk: { value: new THREE.Color(cssVar("--c-ink") || "#17120E").convertSRGBToLinear() },
         uReady: { value: 0 },
         uSize: { value: new THREE.Vector2(CARD_W, CARD_H) },
         uCorner: { value: CORNER },
@@ -625,7 +622,7 @@ function tick() {
     const x = wrap(card.base - current);
     const u = card.material.uniforms;
     card.hover += ((i === hovered && !pointer.down ? 1 : 0) - card.hover) * 0.12;
-    card.mesh.renderOrder = card.hover > 0.01 ? -1 : 0;   // glowing card first, under its neighbours
+    card.mesh.renderOrder = card.hover > 0.01 ? -1 : 0;   // the card with the shadow first, under its neighbours
     u.uHover.value = card.hover;
     u.uX.value = x;
     u.uSwell.value = swell;
@@ -744,7 +741,7 @@ export function init(root = document) {
       visible = entry.isIntersecting;
       if (visible && !started) {
         boot();
-      } else if (visible && renderer && !frame) {
+      } else if (visible && section.dataset.gl === "ready" && !frame) {
         frame = requestAnimationFrame(tick);
       }
     });
