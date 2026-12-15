@@ -98,7 +98,7 @@
       .sys__scene {
         order: -1;
         aspect-ratio: auto;
-        height: min(48svh, 110vw);
+        height: min(48svh, 92vw);
       }
 
       .sys__step:not([data-active]) { pointer-events: none; }
@@ -119,7 +119,7 @@
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         gap: 0 var(--sp-16);
         align-content: center;
-        min-height: min(72svh, 44rem);
+        min-height: min(76svh, 46rem);
       }
 
       .sys__step { display: contents; }
@@ -127,24 +127,46 @@
       .sys__text {
         position: relative;
         grid-column: 1;
-        padding-block: var(--sp-6);
-        border-top: 1px solid var(--line);
+        grid-template-rows: auto 0fr;
+        gap: 0;
+        padding-block: var(--sp-4);
         color: var(--text-muted);
-        transition: color var(--d-short) var(--e-micro);
+        transition:
+          grid-template-rows var(--d-sweep) var(--e-micro),
+          color var(--d-short) var(--e-micro);
       }
 
-      .sys__step[data-active] .sys__text { color: var(--text); }
+      .sys__what {
+        min-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity var(--d-micro) var(--e-micro);
+      }
 
-      /* The rule above a step fills as its scene plays. */
-      .sys__text::before {
+      .sys__what::before { content: ""; display: block; height: var(--sp-3); }
+
+      .sys__step[data-active] .sys__text {
+        grid-template-rows: auto 1fr;
+        color: var(--text);
+      }
+
+      .sys__step[data-active] .sys__what { opacity: 1; }
+
+      /* One hairline, under the open step: it fills as the scene plays. */
+      .sys__text::after {
         content: "";
         position: absolute;
-        inset: -1px 0 auto;
+        inset: auto 0 0;
         height: 1px;
+        max-width: var(--measure-tight);
         background: var(--text);
+        opacity: 0;
         transform: scaleX(var(--t));
         transform-origin: 0 50%;
+        transition: opacity var(--d-micro) var(--e-micro);
       }
+
+      .sys__step[data-active] .sys__text::after { opacity: 1; }
 
       .sys__scene {
         position: absolute;
@@ -157,218 +179,137 @@
   }
 
   /* ==========================================================================
-     SCENE · one picture, three formats
-     Sizes are in cqmin from the middle, so every ratio stays true whatever
-     shape the stage has. --k is the scene's own pace.
+     SCENES
+     All three are built the same way: one picture fills the stage, one white
+     control sits at the foot of it. --pick is the choice (0, 1, 2), moved by
+     the scroll; the picture answers to it.
      ========================================================================== */
-  .sc-sizes { --k: clamp(0, calc(var(--t) * 1.15 - 0.1), 1); }
-
-  .sc-size {
-    --w: calc(40.8cqmin + (var(--w1) - 40.8cqmin) * var(--k));
-    --h: calc(51cqmin + (var(--h1) - 51cqmin) * var(--k));
+  .sys__scene > img {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: var(--w);
-    height: var(--h);
-    overflow: clip;
-    contain: strict;
-    border-radius: var(--r-lg);
-    transform: translate(
-      calc(-50% + var(--x1) * var(--k)),
-      calc(-50% + var(--y1) * var(--k))
-    );
-  }
-
-  .sc-size--tall { --w1: 43cqmin;   --h1: 76.4cqmin; --x1: -21.6cqmin; --y1: 0cqmin; }
-  .sc-size--wide { --w1: 40.8cqmin; --h1: 23cqmin;   --x1: 22.7cqmin;  --y1: -26.7cqmin; }
-  .sc-size--feed { --w1: 40.8cqmin; --h1: 51cqmin;   --x1: 22.7cqmin;  --y1: 12.7cqmin; }
-
-  .sc-size img {
-    display: block;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 49% 50%;
   }
 
-  .sc-size span {
+  .sc-pick {
     position: absolute;
-    left: var(--sp-3);
-    bottom: var(--sp-3);
-    font-size: var(--fs-label);
-    font-weight: var(--fw-medium);
-    line-height: 1;
-    color: var(--c-white);
-    opacity: calc((var(--k) - 0.75) * 4);
-  }
-
-  /* ==========================================================================
-     SCENE · a sentence becomes an app
-     .sc-in parts arrive one after the other, each from its own --at.
-     ========================================================================== */
-  .sc-app {
+    left: 50%;
+    bottom: 4cqmin;
     display: grid;
-    place-content: center;
-    gap: 3cqmin;
-    font-size: max(0.75rem, 2.8cqmin);
-    line-height: 1.3;
-  }
-
-  .sc-app__ask,
-  .sc-app__window {
-    width: 72cqmin;
-    border-radius: var(--r-xl);
-    background: var(--c-white);
-  }
-
-  .sc-app__ask { padding: 3.6cqmin 4.4cqmin; }
-
-  /* Typed in by the scroll. */
-  .sc-app__ask span {
-    display: inline-block;
-    white-space: nowrap;
-    clip-path: inset(-10% calc(100% - clamp(0, calc(var(--t) * 3.2), 1) * 100%) -10% 0);
-  }
-
-  .sc-app__window {
-    display: grid;
-    gap: 2cqmin;
-    padding: 4.4cqmin;
-    opacity: calc((var(--t) - 0.28) * 10);
-  }
-
-  .sc-in {
-    --in: clamp(0, calc((var(--t) - var(--at)) * 7), 1);
-    opacity: var(--in);
-    transform: translateY(calc((1 - var(--in)) * 3cqmin));
-  }
-
-  .sc-app__head {
-    font-size: 1.5em;
-    font-weight: var(--fw-medium);
-    letter-spacing: var(--tr-heading);
-  }
-
-  .sc-app__row {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 3cqmin;
-    padding: 2.6cqmin 3cqmin;
-    border-radius: var(--r-lg);
-    background: var(--c-sand);
-  }
-
-  .sc-app__row i {
-    width: 1em;
-    height: 1em;
-    border: 1.5px solid var(--c-grey-500);
-    border-radius: var(--r-sm);
-  }
-
-  .sc-app__row b { font-weight: var(--fw-regular); color: var(--c-grey-600); }
-
-  .sc-app__add {
-    justify-self: start;
-    padding: 2.2cqmin 3.6cqmin;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: var(--sp-1);
     border-radius: var(--r-pill);
-    background: var(--c-ink);
-    color: var(--c-paper);
-  }
-
-  /* ==========================================================================
-     SCENE · a tool gets a new panel
-     The panel slides in, the choice moves down one, and the headline on the
-     canvas changes language.
-     ========================================================================== */
-  .sc-tool {
-    --dock: clamp(0, calc((var(--t) - 0.08) * 3), 1);
-    --swap: clamp(0, calc((var(--t) - 0.56) * 6), 1);
-    font-size: max(0.75rem, 3.2cqmin);
-  }
-
-  .sc-tool__window {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    width: min(108cqmin, 90cqw);
-    height: 76cqmin;
-    overflow: clip;
-    border-radius: var(--r-xl);
     background: var(--c-white);
-    transform: translate(-50%, -50%);
-  }
-
-  .sc-tool__rail {
-    display: grid;
-    align-content: start;
-    gap: 3cqmin;
-    padding: 4cqmin 3cqmin;
-    border-right: 1px solid var(--c-grey-200);
-  }
-
-  .sc-tool__rail i {
-    width: 4.4cqmin;
-    aspect-ratio: 1;
-    border-radius: var(--r-sm);
-    background: var(--c-grey-200);
-  }
-
-  .sc-tool__canvas {
-    display: grid;
-    align-items: center;
-    padding: 5cqmin;
-    background: var(--c-mist);
-  }
-
-  .sc-tool__art {
-    display: grid;
-    width: 40cqmin;
-    aspect-ratio: 4 / 5;
-    padding: 4cqmin;
-    border-radius: var(--r-lg);
-    background: var(--c-sun);
-    font-size: 7.6cqmin;
+    box-shadow: var(--shadow-float);
+    font-size: var(--fs-small);
     font-weight: var(--fw-medium);
     line-height: 1;
-    letter-spacing: var(--tr-heading);
+    white-space: nowrap;
+    transform: translateX(-50%);
   }
 
-  .sc-tool__art span { grid-area: 1 / 1; opacity: calc(1 - var(--swap) * 2); }
-  .sc-tool__art span + span { opacity: calc(var(--swap) * 2 - 1); }
-
-  .sc-tool__panel {
-    position: absolute;
-    inset: 4cqmin 4cqmin auto auto;
-    display: grid;
-    width: 30cqmin;
-    padding: 2cqmin;
-    border-radius: var(--r-lg);
-    background: var(--c-ink);
-    color: var(--c-paper);
-    opacity: calc(var(--dock) * 3);
-    transform: translateX(calc((1 - var(--dock)) * 40cqmin));
-  }
-
-  .sc-tool__panel > * {
+  .sc-pick span {
     position: relative;
-    padding: 2cqmin 2.4cqmin;
-    font-weight: var(--fw-regular);
-    line-height: 1.3;
+    grid-row: 1;
+    padding: var(--sp-3) var(--sp-4);
+    text-align: center;
   }
 
-  .sc-tool__panel strong { font-weight: var(--fw-medium); }
+  .sc-pick::before {
+    content: "";
+    grid-area: 1 / 1;
+    border-radius: var(--r-pill);
+    background: var(--c-grey-200);
+    transform: translateX(calc(var(--pick) * 100%));
+  }
 
-  /* The selected row: one highlight that moves from English to Svenska. */
-  .sc-tool__panel span:nth-child(2)::before {
+  .sc-pick span:nth-child(1) { grid-column: 1; }
+  .sc-pick span:nth-child(2) { grid-column: 2; }
+  .sc-pick span:nth-child(3) { grid-column: 3; }
+
+  /* ---- One picture, every format. The frame is a crop of the same photo. */
+  .sc-crop {
+    --a: clamp(0, calc((var(--t) - 0.3) * 6), 1);
+    --b: clamp(0, calc((var(--t) - 0.72) * 6), 1);
+    --pick: calc(var(--a) + var(--b));
+    --w: calc(86cqmin - 30cqmin * var(--a) - 12.1cqmin * var(--b));
+    --h: calc(48.4cqmin + 21.6cqmin * var(--a) + 8cqmin * var(--b));
+  }
+
+  .sc-crop > img { object-position: 49.5% 50%; }
+  /* What falls outside the format fades into the paper. */
+  .sc-crop > img:first-child { opacity: 0.2; }
+
+  .sc-crop > .sc-crop__frame {
+    clip-path: inset(
+      calc(44% - var(--h) / 2) calc(50% - var(--w) / 2)
+      calc(56% - var(--h) / 2) round var(--r-lg)
+    );
+  }
+
+  /* ---- A comment on the picture, and the next version. */
+  .sc-note {
+    --say: clamp(0, calc((var(--t) - 0.2) * 8), 1);
+    --pick: clamp(0, calc((var(--t) - 0.62) * 5), 1);
+  }
+
+  .sc-note > img { object-position: 50% 18%; }
+
+  .sc-note::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--r-md);
-    background: color-mix(in oklab, var(--c-paper) 20%, transparent);
-    transform: translateY(calc(var(--swap) * 100%));
+    background: var(--c-sun);
+    mix-blend-mode: multiply;
+    opacity: calc(var(--pick) * 0.32);
+  }
+
+  .sc-note__bubble {
+    position: absolute;
+    z-index: 1;
+    left: 8cqw;
+    top: 12cqh;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-xl) var(--r-xl) 0;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    opacity: var(--say);
+    transform: scale(calc(0.92 + 0.08 * var(--say)));
+    transform-origin: 100% 100%;
+  }
+
+  .sc-note .sc-pick { z-index: 1; }
+
+  /* ---- A headline that changes language. */
+  .sc-words {
+    --pick: clamp(0, calc((var(--t) - 0.45) * 4), 1);
+    background: var(--c-sun);
+  }
+
+  .sc-words__art {
+    position: absolute;
+    inset: 0 0 8cqmin;
+    display: grid;
+    place-content: center;
+    font-size: 17cqmin;
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    letter-spacing: var(--tr-heading);
+  }
+
+  .sc-words__art span {
+    grid-area: 1 / 1;
+    opacity: calc(1 - var(--pick) * 2);
+    transform: translateY(calc(var(--pick) * -6cqmin));
+  }
+
+  .sc-words__art span + span {
+    opacity: calc(var(--pick) * 2 - 1);
+    transform: translateY(calc((1 - var(--pick)) * 6cqmin));
   }
 
   /* ==========================================================================
@@ -508,30 +449,36 @@
   .kit__logo { grid-column: span 2; place-items: center; }
   .kit__logo img { width: 56%; height: auto; mix-blend-mode: multiply; }
 
-  .kit__type { grid-area: 1 / 3; place-items: center; font-size: 17cqmin; line-height: 1; }
+  .kit__type { place-items: center; font-size: 17cqmin; line-height: 1; }
 
-  .kit > .kit__shape {
-    grid-area: 2 / 1 / 4 / 3;
-    padding: 6cqmin;
+  .kit > .kit__photo { grid-area: 2 / 1 / 4 / 3; }
+  .kit__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .kit > .kit__primary {
+    padding: 4cqmin;
     background: var(--kit-primary);
     color: var(--c-white);
-    font-size: 9cqmin;
+    font-size: 5.2cqmin;
     line-height: 1.1;
   }
 
-  .kit__shape i {
+  .kit > .kit__ink { background: var(--kit-ink); }
+
+  /* Their cut corner: a piece of the ground with the arrow in it. */
+  .kit__photo i {
     position: absolute;
     right: 0;
     bottom: 0;
     display: grid;
     place-items: center;
-    width: 24cqmin;
+    width: 22cqmin;
     aspect-ratio: 1;
     border-top-left-radius: var(--kit-r);
     background: var(--c-ink);
+    color: var(--c-white);
   }
 
-  .kit__shape svg {
+  .kit__photo svg {
     width: 62%;
     padding: 18%;
     border: 1.5px solid currentColor;
@@ -540,8 +487,4 @@
     stroke: currentColor;
     stroke-width: 1.5;
   }
-
-  /* Zoomed past the white edge and cut corner baked into the crops. */
-  .kit__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.6); transform-origin: 35% 22%; }
-  .kit__photo { grid-column: 3; }
 }

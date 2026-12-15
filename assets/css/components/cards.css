@@ -1,10 +1,7 @@
 /* ==========================================================================
-   CASE TAGS AND THE ARCHIVE LINK
+   CASE TAGS
    ========================================================================== */
 @layer components {
-
-  /* The link to the full archive, under the last work section. */
-  .work__more { margin-top: var(--sp-16); }
 
   .case__tags {
     display: flex;

@@ -560,27 +560,22 @@
               <h3 class="sys__name"><button type="button">Less manual work</button></h3>
               <p class="sys__what">Workflows that take the repetitive parts off a team, like the AI pipeline that versions and resizes creative.</p>
             </div>
-            <div class="sys__scene sc-sizes" aria-hidden="true">
-              <div class="sc-size sc-size--wide"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>16:9</span></div>
-              <div class="sc-size sc-size--tall"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>9:16</span></div>
-              <div class="sc-size sc-size--feed"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>4:5</span></div>
+            <div class="sys__scene sc-crop" aria-hidden="true">
+              <img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async">
+              <img class="sc-crop__frame" src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async">
+              <div class="sc-pick"><span>16:9</span><span>4:5</span><span>9:16</span></div>
             </div>
           </div>
 
           <div class="sys__step">
             <div class="sys__text">
               <h3 class="sys__name"><button type="button">Things that weren't possible</button></h3>
-              <p class="sys__what">Apps that let colleagues and clients do what used to need a developer, or never got done at all.</p>
+              <p class="sys__what">Apps that open up something new, like clients leaving a comment right on the picture and seeing the next version.</p>
             </div>
-            <div class="sys__scene sc-app" aria-hidden="true">
-              <div class="sc-app__ask"><span>Sort new briefs by deadline</span></div>
-              <div class="sc-app__window">
-                <div class="sc-app__head sc-in" style="--at: 0.36">Briefs</div>
-                <div class="sc-app__row sc-in" style="--at: 0.46"><i></i><span>Product film</span><b>Thu</b></div>
-                <div class="sc-app__row sc-in" style="--at: 0.54"><i></i><span>Story ads</span><b>Fri</b></div>
-                <div class="sc-app__row sc-in" style="--at: 0.62"><i></i><span>Landing page</span><b>Mon</b></div>
-                <div class="sc-app__add sc-in" style="--at: 0.72">New brief</div>
-              </div>
+            <div class="sys__scene sc-note" aria-hidden="true">
+              <img src="assets/media/milton-portrait.webp" alt="" loading="lazy" decoding="async">
+              <p class="sc-note__bubble">Can we go a bit warmer?</p>
+              <div class="sc-pick"><span>Version 1</span><span>Version 2</span></div>
             </div>
           </div>
 
@@ -589,21 +584,9 @@
               <h3 class="sys__name"><button type="button">Features we didn't have</button></h3>
               <p class="sys__what">New functions built straight into the tools we already use, so nobody has to wait for someone else to make them.</p>
             </div>
-            <div class="sys__scene sc-tool" aria-hidden="true">
-              <div class="sc-tool__window">
-                <div class="sc-tool__rail"><i></i><i></i><i></i><i></i></div>
-                <div class="sc-tool__canvas">
-                  <div class="sc-tool__art">
-                    <span>Take a seat.</span>
-                    <span lang="sv">Slå dig ner.</span>
-                  </div>
-                </div>
-                <div class="sc-tool__panel">
-                  <strong>Translate</strong>
-                  <span>English</span>
-                  <span>Svenska</span>
-                </div>
-              </div>
+            <div class="sys__scene sc-words" aria-hidden="true">
+              <p class="sc-words__art"><span>Good<br>morning.</span><span lang="sv">God<br>morgon.</span></p>
+              <div class="sc-pick"><span>English</span><span>Svenska</span></div>
             </div>
           </div>
 
@@ -656,12 +639,12 @@
               ended up on every card.
             </p>
           </div>
-          <div class="pile__media kit" role="img" aria-label="Parts of the Aros Auto design system: logo, orange, off white and dark blue, the typeface Lato, the cut corner card and two car photos">
+          <div class="pile__media kit" role="img" aria-label="Parts of the Aros Auto design system: logo, the typeface Lato, orange and dark blue, and a campaign photo of a Peugeot in the cut corner card">
             <div class="kit__logo"><img src="assets/media/aros/logo.webp" alt="" width="375" height="120" loading="lazy" decoding="async"></div>
-            <div class="kit__shape"><span>Kontakta oss</span><i><svg viewBox="0 0 12 12"><path d="M 1 11 L 11 1 M 3 1 H 11 V 9"/></svg></i></div>
             <div class="kit__type">Aa</div>
-            <div class="kit__photo"><img src="assets/media/aros/photo-1.webp" alt="" width="266" height="266" loading="lazy" decoding="async"></div>
-            <div class="kit__photo"><img src="assets/media/aros/photo-2.webp" alt="" width="266" height="266" loading="lazy" decoding="async"></div>
+            <div class="kit__photo"><img src="assets/media/aros/campaign.webp" alt="" width="1200" height="772" loading="lazy" decoding="async"><i><svg viewBox="0 0 12 12"><path d="M 1 11 L 11 1 M 3 1 H 11 V 9"/></svg></i></div>
+            <div class="kit__primary">Kontakta oss</div>
+            <div class="kit__ink"></div>
           </div>
         </article>
 
@@ -678,9 +661,6 @@
         </article>
       </div>
 
-      <p class="work__more" data-reveal="fade">
-        <a class="btn btn--ghost" href="work/">All work, from content to print <span aria-hidden="true">→</span></a>
-      </p>
     </div>
   </section>
 
