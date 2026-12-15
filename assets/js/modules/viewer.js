@@ -35,13 +35,13 @@ const MARKUP = `
   <div class="viewer__ground"></div>
   <div class="viewer__media"></div>
   <div class="viewer__bar" role="group" aria-label="Video controls">
-    <button class="viewer__btn" type="button" data-play>${icon("play")}${icon("pause")}</button>
+    <button class="viewer__btn" type="button" data-cursor-label="" data-play>${icon("play")}${icon("pause")}</button>
     <input class="viewer__range viewer__seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position" data-seek>
     <span class="viewer__time" data-time>0:00 / 0:00</span>
-    <button class="viewer__btn viewer__sound" type="button" data-sound>${icon("sound")}${icon("muted")}</button>
+    <button class="viewer__btn viewer__sound" type="button" data-cursor-label="" data-sound>${icon("sound")}${icon("muted")}</button>
     <input class="viewer__range viewer__volume" type="range" min="0" max="1" step="0.01" aria-label="Volume" data-volume>
   </div>
-  <button class="viewer__btn viewer__close" type="button" aria-label="Close" data-close>${icon("close")}</button>`;
+  <button class="viewer__btn viewer__close" type="button" aria-label="Close" data-cursor-label="" data-close>${icon("close")}</button>`;
 
 let dialog = null;
 let ui = {};
@@ -52,6 +52,7 @@ let frameId = 0;
 let seeking = false;      // the scrubber is held
 let resume = false;       // it was playing when the scrubber was taken
 let sound = { on: false, level: 0.8 };   // kept from one film to the next
+let cursor = null;        // the pointer's dot, lent to the popup while it is open
 let observer = null;
 let cleanups = [];
 
@@ -153,8 +154,9 @@ function open(next) {
     full.decode().then(() => { if (tile === next) ui.media.append(full); }).catch(() => {});
   }
 
-  document.documentElement.classList.add("is-viewer-open");
   stopScroll();
+  // An open dialog covers everything outside it, the pointer's dot too.
+  if (cursor) dialog.append(cursor);
   dialog.showModal();
   dialog.focus({ preventScroll: true });
 
@@ -163,6 +165,7 @@ function open(next) {
   dialog.dataset.state = "open";
   if (from) move(rest(), from, GROW);
   else move(rest(), { ...rest(), opacity: 0 }, FADE);
+  window.dispatchEvent(new Event("cursor:refresh"));
 
   // The first frame draws the film and the blur, which takes a moment. Set
   // off after it, so the start of the movement is never skipped.
@@ -203,7 +206,8 @@ function closed() {
   moving = null;
   ui.media.replaceChildren();
   delete dialog.dataset.state;
-  document.documentElement.classList.remove("is-viewer-open");
+  if (cursor) document.body.prepend(cursor);
+  window.dispatchEvent(new Event("cursor:refresh"));
   startScroll();
 }
 
@@ -392,6 +396,7 @@ export function init(root = document) {
   const frames = [...root.querySelectorAll("[data-masonry] .creative-wall__frame")];
   if (!frames.length || typeof HTMLDialogElement === "undefined") return () => {};
   build();
+  cursor = root.querySelector("[data-cursor]");
 
   // Films in the wall only run while they are on screen.
   observer = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
@@ -428,5 +433,5 @@ export function destroy() {
   cleanups.forEach((fn) => fn());
   cleanups = [];
   dialog?.remove();
-  dialog = null;
+  dialog = cursor = null;
 }
