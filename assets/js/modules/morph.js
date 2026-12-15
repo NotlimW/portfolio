@@ -8,7 +8,7 @@
  *   kit     the block shrinks to its place and the other parts join it
  *   site    the same parts move to where they sit on the real page
  *   device  the camera pulls back; the page follows the screen in the photo
- *           (matrix3d through its four corners) and hands over to it
+ *           (matrix3d through its four corners)
  *
  * Upright windows use the tablet photo, wide ones the laptop. Without motion
  * the CSS shows the finished kit and the photo, and this does nothing.
@@ -18,12 +18,12 @@ import { onScroll } from "./smooth-scroll.js";
 
 const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 34rem)";
 
-/* Tiles as [x, y, width, height] in % of the page. `site` is measured off the
-   real page in the photo; `quad` is that page's corners in photo pixels. */
-const WIDE = {
+/* Tiles as [x, y, width, height] in % of the page. `quad` is the corners of
+   the empty screen in the photo, in photo pixels. */
+export const WIDE = {
   aspect: 1.75,
   photo: [1800, 1350],
-  quad: [[916.5, 473.5], [1592.5, 511], [1546, 948], [858.5, 888.5]],
+  quad: [[915.5, 473.5], [1597.1, 511], [1543.9, 947.3], [858, 888]],
   look: [0.63, 0.6],
   zoom: 1.12,
   radius: 1.3,
@@ -32,15 +32,15 @@ const WIDE = {
     primary: [0, 66.8, 36, 33.2], photo: [37.4, 0, 62.6, 100],
   },
   site: {
-    logo: [2.9, 4.4, 8.4, 6], type: [37.8, 28.6, 50.4, 27.2], ink: [63.7, 58.1, 24.4, 39.4],
-    primary: [11.9, 28.5, 24.5, 27.2], photo: [12, 58.1, 50.3, 39.4],
+    logo: [4, 4.4, 10, 7.6], photo: [42, 16, 54, 50], primary: [4, 69, 29.8, 26],
+    type: [35.1, 69, 29.8, 26], ink: [66.2, 69, 29.8, 26],
   },
 };
 
 const TALL = {
   aspect: 0.772,
   photo: [1800, 1350],
-  quad: [[1004, 210], [1414.5, 573], [931.5, 1115.5], [536, 743]],
+  quad: [[1005.8, 208.3], [1415.3, 575.9], [929.7, 1116.3], [520, 750.1]],
   look: [0.5, 0.5],
   zoom: 1,
   radius: 2.4,
@@ -49,8 +49,8 @@ const TALL = {
     primary: [0, 69.8, 60, 30.2], ink: [62.5, 69.8, 37.5, 30.2],
   },
   site: {
-    logo: [4.6, 4.6, 14, 3.6], photo: [1.8, 9.8, 96.2, 36], type: [35.9, 62.2, 59, 22],
-    primary: [4.6, 62.7, 28.6, 22.4], ink: [66.3, 86.5, 28.5, 13.5],
+    logo: [5, 4, 18, 6], photo: [5, 12.6, 90, 37], primary: [5, 70.5, 43.8, 24.5],
+    type: [51.2, 70.5, 43.8, 11.3], ink: [51.2, 83.7, 43.8, 11.3],
   },
 };
 
@@ -80,7 +80,7 @@ const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const part = (p, [from, to]) => clamp01((p - from) / (to - from));
 
 /** matrix3d that takes a w × h box onto four corners. */
-function project(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+export function project(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
   const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3;
   const dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
   const det = dx1 * dy2 - dx2 * dy1;
@@ -193,7 +193,7 @@ export function init(root = document) {
 
     const vars = {
       "--warm": at.warm, "--clear": at.clear, "--round": at.round, "--site": site,
-      "--shot": clamp01(at.device * 5), "--real": clamp01((at.device - 0.84) / 0.16),
+      "--shot": clamp01(at.device * 5),
     };
     for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v.toFixed(3));
 

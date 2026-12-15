@@ -494,7 +494,7 @@
   }
 
   .morph__text p {
-    max-width: 48ch;
+    max-width: 42ch;
     font-size: var(--fs-small);
     line-height: var(--lh-body);
     text-wrap: pretty;
@@ -505,8 +505,8 @@
   }
 
   .morph__shots { order: 1; }
-  .morph__shot { width: 100%; height: auto; }
-  .morph__shot--tall, .morph__words { display: none; }
+  .morph__still { display: block; width: 100%; height: auto; }
+  .morph__shot, .morph__words { display: none; }
 
   .morph__page {
     position: relative;
@@ -517,7 +517,6 @@
 
   .morph[data-live] {
     --shot: 0;
-    --real: 0;
     position: relative;
     z-index: 1;
     height: 620svh;
@@ -577,7 +576,6 @@
       margin: 0;
       aspect-ratio: auto;
       transform-origin: 0 0;
-      opacity: calc(1 - var(--real));
     }
 
     /* Three lines at the foot of the block, read one after the other. */
@@ -592,7 +590,7 @@
       font-weight: 700;
       line-height: 0.96;
       letter-spacing: -0.04em;
-      color: #0F242E;
+      color: #35122E;
       opacity: calc(1 - var(--kit) * 12);
     }
 
@@ -606,24 +604,25 @@
     .morph__words span:nth-child(3) { opacity: calc(0.16 + 0.84 * var(--round)); }
   }
 
-  .morph[data-morph="tall"] {
-    .morph__shot--wide { display: none; }
-    .morph__shot--tall { display: block; }
-  }
+  .morph[data-live] .morph__still { display: none; }
+  .morph[data-morph="wide"] .morph__shot--wide,
+  .morph[data-morph="tall"] .morph__shot--tall { display: block; }
 
   /* ---------------------------------------------------------------------
      ---- Kit --------------------------------------------------------------
-     Aros Auto's own parts, in their colours and Lato. --site takes each one
-     from how it looks in the kit to how it looks on their page.
+     Glimt, a made up lamp brand. Its one idea is the lamp shade, a half
+     circle. --site takes each part from the kit to its place on the page.
      --------------------------------------------------------------------- */
   .kit {
     --site: 0;
     --kit: 1;
-    --kit-primary: #FF5532;
-    --kit-pale: #EFECE6;
-    --kit-ink: #0F242E;
+    --kit-primary: #FF7350;
+    --kit-pale: #FBE3D6;
+    --kit-glow: #FFD48A;
+    --kit-ink: #35122E;
     --kit-page: var(--c-paper);
-    --notch: 9.5cqw;
+    --shade: 10cqw;
+    --lit: clamp(0, calc(var(--kit) * 4 - 3), 1);
 
     container-type: size;
     font-family: "Lato", var(--font-sans);
@@ -635,6 +634,7 @@
     position: absolute;
     top: 0;
     left: 0;
+    overflow: clip;
     border-radius: 1.3cqw;
     background: var(--kit-pale);
   }
@@ -644,7 +644,7 @@
   .kit > .kit__type    { inset: 33.4% 82.7% 35.6% 0; }
   .kit > .kit__ink     { inset: 33.4% 64% 35.6% 18.7%; background: var(--kit-ink); }
   .kit > .kit__primary { inset: 66.8% 64% 0 0; background: var(--kit-primary); }
-  .kit > .kit__photo   { inset: 0 0 0 37.4%; }
+  .kit > .kit__photo   { inset: 0 0 0 37.4%; background: var(--kit-ink); }
 
   .morph[data-live] .kit {
     --kit: inherit;
@@ -652,6 +652,8 @@
   }
 
   .morph[data-live] .kit > :not(.kit__sheet) { inset: 0 auto auto 0; }
+
+  .kit svg { display: block; width: 100%; height: 100%; }
 
   .kit > .kit__sheet {
     inset: 0;
@@ -662,25 +664,34 @@
 
   .kit__nav {
     position: absolute;
-    top: 6%;
-    left: 37.9%;
+    top: 6.2%;
+    right: 4%;
     display: flex;
-    gap: 2.4cqw;
-    font-size: 1.15cqw;
+    gap: 3cqw;
+    font-size: 1.35cqw;
     line-height: 1.3;
     white-space: nowrap;
   }
 
   .kit__head {
     position: absolute;
-    top: 17.4%;
-    left: 12%;
-    font-size: 2.35cqw;
-    line-height: 1.25;
-    white-space: nowrap;
+    top: 18%;
+    left: 4%;
+    width: 36cqw;
+    font-size: 5.8cqw;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  .kit__head span { display: block; color: #7C8284; }
+  .kit__lead {
+    position: absolute;
+    top: 45.5%;
+    left: 4%;
+    width: 29cqw;
+    font-size: 1.6cqw;
+    font-weight: 400;
+    line-height: 1.45;
+  }
 
   .kit > .kit__logo {
     display: grid;
@@ -688,10 +699,9 @@
     background: color-mix(in srgb, var(--kit-pale), transparent calc(var(--site) * 100%));
   }
 
-  .kit__logo img {
-    width: calc(60% + 40% * var(--site));
+  .kit__logo svg {
+    width: calc(56% + 44% * var(--site));
     height: auto;
-    mix-blend-mode: multiply;
   }
 
   .kit__type b {
@@ -706,80 +716,54 @@
 
   .kit__type p {
     position: absolute;
-    inset: 2.4cqw auto auto 2cqw;
-    width: 44cqw;
-    font-size: 1.5cqw;
-    font-weight: 400;
-    line-height: 1.55;
+    inset: 2cqw auto auto 2cqw;
+    width: 25cqw;
+    font-size: 1.95cqw;
+    line-height: 1.3;
     opacity: calc(var(--site) * 2 - 1);
   }
 
-  .kit__ink b {
-    position: absolute;
-    inset: 24% 0 auto;
-    font-size: 1.75cqw;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--c-white);
-    opacity: calc(var(--site) * 2 - 1);
-  }
+  .kit__ink svg { padding: 1.8cqw; }
 
-  .kit__photo img {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    object-fit: cover;
+  /* The lamp swings in with its tile and comes on as the kit falls in place. */
+  .kit__lit { opacity: var(--lit); }
+
+  .kit__swing {
+    transform: rotate(calc((1 - var(--kit)) * 16deg));
+    transform-origin: 220px -80px;
   }
 
   .kit__primary b {
     position: absolute;
-    top: calc(2.6cqw - 0.7cqw * var(--site));
-    left: calc(2.6cqw - 0.7cqw * var(--site));
-    font-size: calc(5cqw - 1.7cqw * var(--site));
+    top: calc(2.4cqw - 0.4cqw * var(--site));
+    left: calc(2.4cqw - 0.4cqw * var(--site));
+    font-size: calc(4.5cqw - 1.5cqw * var(--site));
     line-height: 1.1;
+    letter-spacing: -0.02em;
     white-space: nowrap;
-    color: var(--c-white);
     opacity: calc(var(--kit) * 3 - 2);
   }
 
-  /* Their cut corner: a piece of the page with the arrow in it, and the two
-     small curves that round it off against the card. */
-  .kit i {
-    --s: calc(var(--notch) * (1 - 0.22 * var(--site)));
-    --q: 1.3cqw;
+  /* The shade again, standing on the edge with the arrow in it. */
+  .kit__primary i {
     position: absolute;
-    /* A pixel over the edge, so no hairline of the card shows through. */
-    right: -1px;
-    bottom: -1px;
-    display: grid;
-    place-items: center;
-    width: var(--s);
-    height: var(--s);
-    border-top-left-radius: var(--q);
-    background: var(--kit-page);
-    color: var(--kit-ink);
+    right: calc(2.4cqw - 0.4cqw * var(--site));
+    bottom: 0;
+    width: calc(var(--shade) * 1.2);
+    height: calc(var(--shade) * 0.6);
+    border-radius: var(--shade) var(--shade) 0 0;
+    background: var(--kit-ink);
+    color: var(--kit-pale);
     transform: scale(var(--kit));
-    transform-origin: 100% 100%;
+    transform-origin: 50% 100%;
   }
 
-  .kit i::before,
-  .kit i::after {
-    content: "";
-    position: absolute;
-    width: var(--q);
-    height: var(--q);
-    background: radial-gradient(circle at 0 0, transparent calc(var(--q) - 0.5px), var(--kit-page) var(--q));
-  }
-
-  .kit i::before { right: 1px; bottom: calc(100% - 0.5px); }
-  .kit i::after { right: calc(100% - 0.5px); bottom: 1px; }
-
-  .kit svg {
-    width: 62%;
-    margin: 12% 0 0 12%;
+  .kit__primary i svg {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   /* It opens the scene as a plain grey block and warms up. */
@@ -787,21 +771,22 @@
     background: color-mix(in oklab, var(--kit-primary) calc(var(--warm, 0) * 100%), var(--c-grey-200));
   }
 
-  /* The tablet page: the photo on top, everything a size up. */
+  /* The tablet page: the picture on top, everything a size up. */
   .morph[data-morph="tall"] .kit {
-    --notch: 17cqw;
+    --shade: 18cqw;
 
-    .kit__nav { top: 5.1%; left: 26.2%; gap: 4cqw; font-size: 1.9cqw; }
-    .kit__head { top: 49%; left: 4.6%; font-size: 4cqw; }
+    > .kit__sheet { border-radius: 3.2cqw; }
+    .kit__nav { top: 5.4%; right: 5%; gap: 4cqw; font-size: 2.6cqw; }
+    .kit__head { top: 52.4%; left: 5%; width: 62cqw; font-size: 8.6cqw; }
+    .kit__lead { top: 53.2%; left: 68cqw; width: 28cqw; font-size: 2.4cqw; }
     .kit__type b { font-size: 15cqw; }
-    .kit__type p { inset: 4cqw auto auto 4cqw; width: 48cqw; font-size: 2.6cqw; }
-    .kit__ink b { font-size: 3cqw; }
+    .kit__type p { inset: 3.2cqw auto auto 3.2cqw; width: 38cqw; font-size: 2.8cqw; }
+    .kit__ink svg { padding: 1.4cqw; }
 
     .kit__primary b {
-      top: calc(5cqw - 1.4cqw * var(--site));
-      left: calc(5cqw - 1.4cqw * var(--site));
-      font-size: calc(8cqw - 4cqw * var(--site));
+      top: calc(5cqw - 1.6cqw * var(--site));
+      left: calc(5cqw - 1.6cqw * var(--site));
+      font-size: calc(7.8cqw - 2.8cqw * var(--site));
     }
-    i { --q: 2.4cqw; }
   }
 }
