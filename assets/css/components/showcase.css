@@ -1,43 +1,49 @@
 /* ==========================================================================
-   SHOWCASE — the Systems list and the Brand reel on the home page
-   Two different shapes on purpose, so the work sections don't repeat one
-   template.
+   SHOWCASE — Systems and Brand & web on the home page
+   Systems is pinned and plays with the scroll. Brand is three cards that
+   pile up. Two different shapes, so the sections don't repeat a template.
    ========================================================================== */
 @layer components {
 
   /* ==========================================================================
      SYSTEMS
-     A short list beside one preview. Pointing at a row (or tabbing to it)
-     swaps the preview; sys.js keeps the last one chosen.
+     Without the pin (reduced motion, very low screens) the steps are a plain
+     stack with every scene finished: --t defaults to 1.
      ========================================================================== */
 
-  .sys {
+  .sys__frame {
     display: grid;
-    gap: var(--sp-12);
+    gap: var(--sp-16);
   }
 
-  .sys__list {
+  .sys__step {
+    --t: 1;
     display: grid;
-    border-top: 1px solid var(--line);
+    gap: var(--sp-6);
   }
 
-  .sys__item { border-bottom: 1px solid var(--line); }
-
-  .sys__row {
+  .sys__text {
     display: grid;
     gap: var(--sp-2);
-    width: 100%;
-    padding-block: var(--sp-6);
-    text-align: start;
-    color: var(--text-muted);
-    transition: color var(--d-micro) var(--e-micro);
+    align-content: start;
   }
 
   .sys__name {
     font-size: var(--fs-h2);
-    font-weight: var(--fw-medium);
     line-height: var(--lh-heading);
     letter-spacing: var(--tr-heading);
+  }
+
+  .sys__name button {
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    color: inherit;
+  }
+
+  .sys__name button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: var(--sp-1);
   }
 
   .sys__what {
@@ -46,76 +52,323 @@
     line-height: var(--lh-body);
   }
 
-  .sys__item[data-active] .sys__row,
-  .sys__row:hover { color: var(--text); }
-
-  .sys__row:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: var(--sp-1);
-  }
-
-  /* Phones and tablets: every row carries its own picture, no stage. */
-  .sys__thumb {
+  .sys__scene {
+    container-type: size;
+    position: relative;
     overflow: clip;
     aspect-ratio: 4 / 3;
-    margin-bottom: var(--sp-6);
-    border-radius: var(--r-md);
-    background: var(--bg-warm);
+    border-radius: var(--r-xl);
+    background: var(--c-grey-200);
+    color: var(--c-ink);
   }
 
-  .sys__thumb img,
-  .sys__shot img,
-  .sys__shot video {
+  /* ---------------------------------------------------------------------
+     ---- Pinned -----------------------------------------------------------
+     --------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    .sys { height: 360svh; }
+
+    .sys__pin {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      height: 100svh;
+      /* Lands into the pin and leaves it softly (--catch, scene.js). */
+      translate: 0 var(--catch, 0px);
+    }
+
+    .sys__scene {
+      opacity: 0;
+      transition: opacity var(--d-short) var(--e-micro);
+    }
+
+    .sys__step[data-active] .sys__scene { opacity: 1; }
+
+    /* Phones and tablets: scene above, its text below, all in one place. */
+    @media (max-width: 63.99rem) {
+      .sys { height: 320svh; }
+
+      .sys__step {
+        grid-area: 1 / 1;
+        grid-template-rows: auto auto;
+        align-content: start;
+      }
+
+      .sys__scene {
+        order: -1;
+        aspect-ratio: auto;
+        height: min(48svh, 110vw);
+      }
+
+      .sys__step:not([data-active]) { pointer-events: none; }
+
+      .sys__text {
+        min-height: 8.5rem;
+        opacity: 0;
+        transition: opacity var(--d-micro) var(--e-micro);
+      }
+
+      .sys__step[data-active] .sys__text { opacity: 1; }
+    }
+
+    /* Wide: the three texts stay in view and the scene beside them changes. */
+    @media (min-width: 64rem) {
+      .sys__frame {
+        position: relative;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 0 var(--sp-16);
+        align-content: center;
+        min-height: min(72svh, 44rem);
+      }
+
+      .sys__step { display: contents; }
+
+      .sys__text {
+        position: relative;
+        grid-column: 1;
+        padding-block: var(--sp-6);
+        border-top: 1px solid var(--line);
+        color: var(--text-muted);
+        transition: color var(--d-short) var(--e-micro);
+      }
+
+      .sys__step[data-active] .sys__text { color: var(--text); }
+
+      /* The rule above a step fills as its scene plays. */
+      .sys__text::before {
+        content: "";
+        position: absolute;
+        inset: -1px 0 auto;
+        height: 1px;
+        background: var(--text);
+        transform: scaleX(var(--t));
+        transform-origin: 0 50%;
+      }
+
+      .sys__scene {
+        position: absolute;
+        inset-block: 0;
+        right: var(--page-inline);
+        width: calc((100% - 2 * var(--page-inline) - var(--sp-16)) * 7 / 12);
+        aspect-ratio: auto;
+      }
+    }
+  }
+
+  /* ==========================================================================
+     SCENE · one picture, three formats
+     Sizes are in cqmin from the middle, so every ratio stays true whatever
+     shape the stage has. --k is the scene's own pace.
+     ========================================================================== */
+  .sc-sizes { --k: clamp(0, calc(var(--t) * 1.15 - 0.1), 1); }
+
+  .sc-size {
+    --w: calc(40.8cqmin + (var(--w1) - 40.8cqmin) * var(--k));
+    --h: calc(51cqmin + (var(--h1) - 51cqmin) * var(--k));
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--w);
+    height: var(--h);
+    overflow: clip;
+    contain: strict;
+    border-radius: var(--r-lg);
+    transform: translate(
+      calc(-50% + var(--x1) * var(--k)),
+      calc(-50% + var(--y1) * var(--k))
+    );
+  }
+
+  .sc-size--tall { --w1: 43cqmin;   --h1: 76.4cqmin; --x1: -21.6cqmin; --y1: 0cqmin; }
+  .sc-size--wide { --w1: 40.8cqmin; --h1: 23cqmin;   --x1: 22.7cqmin;  --y1: -26.7cqmin; }
+  .sc-size--feed { --w1: 40.8cqmin; --h1: 51cqmin;   --x1: 22.7cqmin;  --y1: 12.7cqmin; }
+
+  .sc-size img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 49% 50%;
   }
 
-  .sys__stage { display: none; }
-
-  @media (max-width: 63.99rem) {
-    .sys__row { color: var(--text); }
+  .sc-size span {
+    position: absolute;
+    left: var(--sp-3);
+    bottom: var(--sp-3);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    color: var(--c-white);
+    opacity: calc((var(--k) - 0.75) * 4);
   }
 
-  @media (min-width: 64rem) {
-    .sys {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: var(--sp-16);
-      align-items: center;
-    }
-
-    .sys__thumb { display: none; }
-
-    .sys__stage {
-      display: block;
-      position: relative;
-      overflow: clip;
-      aspect-ratio: 4 / 3;
-      border-radius: var(--r-lg);
-      background: var(--bg-warm);
-    }
-
-    /* A crossfade with a small settle: the new shot arrives a touch large
-       and comes to rest, the old one simply fades. */
-    .sys__shot {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform: scale(1.03);
-      transition:
-        opacity var(--d-short) var(--e-micro),
-        transform var(--d-reveal) var(--e-reveal);
-    }
-
-    .sys__shot[data-active] {
-      opacity: 1;
-      transform: none;
-    }
+  /* ==========================================================================
+     SCENE · a sentence becomes an app
+     .sc-in parts arrive one after the other, each from its own --at.
+     ========================================================================== */
+  .sc-app {
+    display: grid;
+    place-content: center;
+    gap: 3cqmin;
+    font-size: max(0.75rem, 2.8cqmin);
+    line-height: 1.3;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .sys__shot { transform: none; }
+  .sc-app__ask,
+  .sc-app__window {
+    width: 72cqmin;
+    border-radius: var(--r-xl);
+    background: var(--c-white);
+  }
+
+  .sc-app__ask { padding: 3.6cqmin 4.4cqmin; }
+
+  /* Typed in by the scroll. */
+  .sc-app__ask span {
+    display: inline-block;
+    white-space: nowrap;
+    clip-path: inset(-10% calc(100% - clamp(0, calc(var(--t) * 3.2), 1) * 100%) -10% 0);
+  }
+
+  .sc-app__window {
+    display: grid;
+    gap: 2cqmin;
+    padding: 4.4cqmin;
+    opacity: calc((var(--t) - 0.28) * 10);
+  }
+
+  .sc-in {
+    --in: clamp(0, calc((var(--t) - var(--at)) * 7), 1);
+    opacity: var(--in);
+    transform: translateY(calc((1 - var(--in)) * 3cqmin));
+  }
+
+  .sc-app__head {
+    font-size: 1.5em;
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tr-heading);
+  }
+
+  .sc-app__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 3cqmin;
+    padding: 2.6cqmin 3cqmin;
+    border-radius: var(--r-lg);
+    background: var(--c-sand);
+  }
+
+  .sc-app__row i {
+    width: 1em;
+    height: 1em;
+    border: 1.5px solid var(--c-grey-500);
+    border-radius: var(--r-sm);
+  }
+
+  .sc-app__row b { font-weight: var(--fw-regular); color: var(--c-grey-600); }
+
+  .sc-app__add {
+    justify-self: start;
+    padding: 2.2cqmin 3.6cqmin;
+    border-radius: var(--r-pill);
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+
+  /* ==========================================================================
+     SCENE · a tool gets a new panel
+     The panel slides in, the choice moves down one, and the headline on the
+     canvas changes language.
+     ========================================================================== */
+  .sc-tool {
+    --dock: clamp(0, calc((var(--t) - 0.08) * 3), 1);
+    --swap: clamp(0, calc((var(--t) - 0.56) * 6), 1);
+    font-size: max(0.75rem, 3.2cqmin);
+  }
+
+  .sc-tool__window {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    width: min(108cqmin, 90cqw);
+    height: 76cqmin;
+    overflow: clip;
+    border-radius: var(--r-xl);
+    background: var(--c-white);
+    transform: translate(-50%, -50%);
+  }
+
+  .sc-tool__rail {
+    display: grid;
+    align-content: start;
+    gap: 3cqmin;
+    padding: 4cqmin 3cqmin;
+    border-right: 1px solid var(--c-grey-200);
+  }
+
+  .sc-tool__rail i {
+    width: 4.4cqmin;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+    background: var(--c-grey-200);
+  }
+
+  .sc-tool__canvas {
+    display: grid;
+    align-items: center;
+    padding: 5cqmin;
+    background: var(--c-mist);
+  }
+
+  .sc-tool__art {
+    display: grid;
+    width: 40cqmin;
+    aspect-ratio: 4 / 5;
+    padding: 4cqmin;
+    border-radius: var(--r-lg);
+    background: var(--c-sun);
+    font-size: 7.6cqmin;
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    letter-spacing: var(--tr-heading);
+  }
+
+  .sc-tool__art span { grid-area: 1 / 1; opacity: calc(1 - var(--swap) * 2); }
+  .sc-tool__art span + span { opacity: calc(var(--swap) * 2 - 1); }
+
+  .sc-tool__panel {
+    position: absolute;
+    inset: 4cqmin 4cqmin auto auto;
+    display: grid;
+    width: 30cqmin;
+    padding: 2cqmin;
+    border-radius: var(--r-lg);
+    background: var(--c-ink);
+    color: var(--c-paper);
+    opacity: calc(var(--dock) * 3);
+    transform: translateX(calc((1 - var(--dock)) * 40cqmin));
+  }
+
+  .sc-tool__panel > * {
+    position: relative;
+    padding: 2cqmin 2.4cqmin;
+    font-weight: var(--fw-regular);
+    line-height: 1.3;
+  }
+
+  .sc-tool__panel strong { font-weight: var(--fw-medium); }
+
+  /* The selected row: one highlight that moves from English to Svenska. */
+  .sc-tool__panel span:nth-child(2)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-md);
+    background: color-mix(in oklab, var(--c-paper) 20%, transparent);
+    transform: translateY(calc(var(--swap) * 100%));
   }
 
   /* ==========================================================================
@@ -139,126 +392,156 @@
   }
 
   /* ==========================================================================
-     BRAND · reel
-     One panel per brand. The one being pointed at (or focused) widens; the
-     first is wide until anything else is chosen.
+     BRAND · pile
+     Each card pins under the top edge while the next one slides over it, a
+     sliver of every earlier card left showing. --progress (scene.js) lets the
+     covered ones step back a little.
      ========================================================================== */
 
-  .reel {
+  .pile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .pile__card {
     display: grid;
-    gap: var(--sp-4);
-  }
-
-  .reel__panel {
-    position: relative;
-    display: block;
     overflow: clip;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--r-lg);
-    background: var(--bg-warm);
-    color: var(--c-paper);
+    border-radius: var(--r-xl);
+    background: var(--c-sand);
+    color: var(--c-ink);
   }
 
-  .reel__media {
-    position: absolute;
-    inset: 0;
-    transition: transform var(--d-reveal) var(--e-reveal);
+  .pile__card:nth-child(2) { background: var(--c-ink); color: var(--c-paper); }
+  .pile__card:nth-child(3) { background: var(--c-grey-200); }
+
+  .pile__text {
+    display: grid;
+    align-content: space-between;
+    gap: var(--sp-4);
+    padding: clamp(var(--sp-6), 3vw, var(--sp-12));
   }
 
-  .reel__media img,
-  .reel__media video {
+  .pile__title {
+    max-width: 14ch;
+    font-size: clamp(1.625rem, 3.2vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .pile__text p {
+    max-width: 44ch;
+    font-size: var(--fs-body-l);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+
+  .pile__media { min-height: 0; aspect-ratio: 4 / 3; }
+
+  .pile__media > img,
+  .pile__media > picture,
+  .pile__media > picture img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  /* A scrim only under the text, so the work keeps its own colours. */
-  .reel__panel::after {
-    content: "";
-    position: absolute;
-    inset: 40% 0 0;
-    background: linear-gradient(to top, color-mix(in oklab, var(--c-ink) 70%, transparent), transparent);
-    pointer-events: none;
+  @media (min-width: 64rem) {
+    .pile__card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
 
-  .reel__info {
-    position: absolute;
-    z-index: 1;
-    inset: auto var(--sp-6) var(--sp-6);
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    .pile { --top: var(--sp-16); --peek: var(--sp-3); gap: 14svh; padding-bottom: 12svh; }
+
+    .pile__card {
+      --i: 0;
+      position: sticky;
+      top: calc(var(--top) + var(--i) * var(--peek));
+      height: 76svh;
+      grid-template-rows: auto minmax(0, 1fr);
+      transform: scale(calc(1 - (2 - var(--i)) * 0.025
+        * clamp(0, calc((var(--progress, 0) - var(--i) / 2) * 2), 1)));
+      transform-origin: 50% 0;
+    }
+
+    .pile__card:nth-child(2) { --i: 1; }
+    .pile__card:nth-child(3) { --i: 2; }
+
+    .pile__media { aspect-ratio: auto; }
+
+    @media (min-width: 64rem) {
+      .pile { --top: var(--sp-24); gap: 20svh; }
+      .pile__card { height: 70svh; grid-template-rows: minmax(0, 1fr); }
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     ---- Kit --------------------------------------------------------------
+     Aros Auto's own parts, in their colours and Lato.
+     --------------------------------------------------------------------- */
+  .kit {
+    --kit-primary: #FF5532;
+    --kit-pale: #F7F6F2;
+    --kit-ink: #0F242E;
+    --kit-r: clamp(10px, 1.2vw, 18px);
+
+    container-type: size;
     display: grid;
-    gap: var(--sp-2);
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    gap: clamp(var(--sp-2), 1vw, var(--sp-3));
+    padding: clamp(var(--sp-3), 1.6vw, var(--sp-6));
+    font-family: "Lato", var(--font-sans);
+    font-weight: 700;
+    color: var(--kit-ink);
   }
 
-  .reel__name {
-    font-size: var(--fs-h3);
-    font-weight: var(--fw-medium);
-    letter-spacing: var(--tr-heading);
-    white-space: nowrap;
+  .kit > * {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    border-radius: var(--kit-r);
+    background: var(--kit-pale);
   }
 
-  .reel__what {
-    max-width: 40ch;
-    font-size: var(--fs-small);
-    line-height: var(--lh-body);
-    color: color-mix(in oklab, var(--c-paper) 82%, transparent);
+  .kit__logo { grid-column: span 2; place-items: center; }
+  .kit__logo img { width: 56%; height: auto; mix-blend-mode: multiply; }
+
+  .kit__type { grid-area: 1 / 3; place-items: center; font-size: 17cqmin; line-height: 1; }
+
+  .kit > .kit__shape {
+    grid-area: 2 / 1 / 4 / 3;
+    padding: 6cqmin;
+    background: var(--kit-primary);
+    color: var(--c-white);
+    font-size: 9cqmin;
+    line-height: 1.1;
   }
 
-  .reel__panel:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: var(--sp-1);
+  .kit__shape i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 24cqmin;
+    aspect-ratio: 1;
+    border-top-left-radius: var(--kit-r);
+    background: var(--c-ink);
   }
 
-  /* Wide screens with a pointer: panels side by side, widening on choice. */
-  @media (min-width: 64rem) and (hover: hover) {
-    .reel {
-      display: flex;
-      height: clamp(26rem, 62vh, 40rem);
-    }
-
-    .reel__panel {
-      flex: 1 1 0;
-      min-width: 0;
-      aspect-ratio: auto;
-      transition: flex-grow var(--d-panel) var(--e-overlay);
-    }
-
-    .reel__panel:first-child,
-    .reel__panel:is(:hover, :focus-visible) { flex-grow: 3.2; }
-
-    .reel:has(.reel__panel:is(:hover, :focus-visible)) .reel__panel:not(:is(:hover, :focus-visible)) {
-      flex-grow: 1;
-    }
-
-    /* The description shows only in the open panel. */
-    .reel__what {
-      opacity: 0;
-      translate: 0 var(--sp-2);
-      transition:
-        opacity var(--d-micro) var(--e-micro),
-        translate var(--d-micro) var(--e-micro);
-    }
-
-    .reel__panel:first-child .reel__what,
-    .reel__panel:is(:hover, :focus-visible) .reel__what {
-      opacity: 1;
-      translate: 0 0;
-      transition-delay: 0.18s;
-    }
-
-    .reel:has(.reel__panel:is(:hover, :focus-visible)) .reel__panel:not(:is(:hover, :focus-visible)) .reel__what {
-      opacity: 0;
-      translate: 0 var(--sp-2);
-      transition-delay: 0s;
-    }
-
-    .reel__panel:hover .reel__media { transform: scale(1.025); }
+  .kit__shape svg {
+    width: 62%;
+    padding: 18%;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reel__panel,
-    .reel__media,
-    .reel__what { transition: none; }
-    .reel__panel:hover .reel__media { transform: none; }
-  }
+  /* Zoomed past the white edge and cut corner baked into the crops. */
+  .kit__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.6); transform-origin: 35% 22%; }
+  .kit__photo { grid-column: 3; }
 }

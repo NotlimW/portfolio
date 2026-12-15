@@ -40,7 +40,7 @@
      giants only. */
   .row-item__title,
   .sys__name,
-  .reel__name {
+  .pile__title {
     font-family: var(--font-sans);
     font-weight: var(--fw-medium);
     font-variation-settings: normal;

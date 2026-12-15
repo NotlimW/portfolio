@@ -530,11 +530,11 @@
 
 
   <!-- ========================================================================
-       SYSTEMS — what the tools do for people, each with its own preview.
-       PLACEHOLDERS: every picture here stands in for a screen recording of a
-       real system. Swap the <picture> for <video autoplay muted loop playsinline>.
+       SYSTEMS — pinned: three small scenes that play as you scroll, one per
+       thing the tools do. The scenes are drawn in HTML; a <video> of the real
+       tool can replace what is inside any .sys__scene.
        ======================================================================== -->
-  <section id="systems" class="section canvas-host" data-ground="light" aria-labelledby="systems-title">
+  <section id="systems" class="section canvas-host" data-ground="light" aria-labelledby="systems-title" data-particles-hold="[data-sys]" data-particles-hold-media="(prefers-reduced-motion: no-preference) and (min-height: 34rem)">
     <canvas class="particles" data-particles aria-hidden="true"></canvas>
     <header class="poster-head poster-head--end">
       <div class="poster-head__word" aria-hidden="true" data-reveal="lines" data-fit="0.7" data-bleed="right">
@@ -546,36 +546,62 @@
       </div>
     </header>
 
-    <div class="shell">
-      <div class="sys" data-sys>
-        <ul class="sys__list" role="list" data-reveal="stagger">
-          <li class="sys__item" data-active>
-            <button class="sys__row" type="button" aria-pressed="true">
-              <span class="sys__name">Less manual work</span>
-              <span class="sys__what">Workflows that take the repetitive parts off a team, like the AI pipeline that versions and resizes creative.</span>
-            </button>
-            <div class="sys__thumb"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="Placeholder: the AI production pipeline" loading="lazy" decoding="async"></picture></div>
-          </li>
-          <li class="sys__item">
-            <button class="sys__row" type="button" aria-pressed="false">
-              <span class="sys__name">Things that weren't possible</span>
-              <span class="sys__what">Apps that let colleagues and clients do what used to need a developer, or never got done at all.</span>
-            </button>
-            <div class="sys__thumb"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="Placeholder: an internal app" loading="lazy" decoding="async"></picture></div>
-          </li>
-          <li class="sys__item">
-            <button class="sys__row" type="button" aria-pressed="false">
-              <span class="sys__name">Features we didn't have</span>
-              <span class="sys__what">New functions built straight into the tools we already use, so nobody has to wait for someone else to make them.</span>
-            </button>
-            <div class="sys__thumb"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="Placeholder: a feature built into an existing tool" loading="lazy" decoding="async"></picture></div>
-          </li>
-        </ul>
+    <div class="sys" data-sys data-scene data-scene-catch>
+      <div class="sys__pin">
+        <div class="shell sys__frame">
 
-        <div class="sys__stage" data-reveal="media" aria-hidden="true">
-          <div class="sys__shot" data-active><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="" loading="lazy" decoding="async"></picture></div>
-          <div class="sys__shot"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="" loading="lazy" decoding="async"></picture></div>
-          <div class="sys__shot"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="sys__step" data-active>
+            <div class="sys__text">
+              <h3 class="sys__name"><button type="button">Less manual work</button></h3>
+              <p class="sys__what">Workflows that take the repetitive parts off a team, like the AI pipeline that versions and resizes creative.</p>
+            </div>
+            <div class="sys__scene sc-sizes" aria-hidden="true">
+              <div class="sc-size sc-size--wide"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>16:9</span></div>
+              <div class="sc-size sc-size--tall"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>9:16</span></div>
+              <div class="sc-size sc-size--feed"><img src="assets/media/hero-chair.jpg" alt="" loading="lazy" decoding="async"><span>4:5</span></div>
+            </div>
+          </div>
+
+          <div class="sys__step">
+            <div class="sys__text">
+              <h3 class="sys__name"><button type="button">Things that weren't possible</button></h3>
+              <p class="sys__what">Apps that let colleagues and clients do what used to need a developer, or never got done at all.</p>
+            </div>
+            <div class="sys__scene sc-app" aria-hidden="true">
+              <div class="sc-app__ask"><span>Sort new briefs by deadline</span></div>
+              <div class="sc-app__window">
+                <div class="sc-app__head sc-in" style="--at: 0.36">Briefs</div>
+                <div class="sc-app__row sc-in" style="--at: 0.46"><i></i><span>Product film</span><b>Thu</b></div>
+                <div class="sc-app__row sc-in" style="--at: 0.54"><i></i><span>Story ads</span><b>Fri</b></div>
+                <div class="sc-app__row sc-in" style="--at: 0.62"><i></i><span>Landing page</span><b>Mon</b></div>
+                <div class="sc-app__add sc-in" style="--at: 0.72">New brief</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sys__step">
+            <div class="sys__text">
+              <h3 class="sys__name"><button type="button">Features we didn't have</button></h3>
+              <p class="sys__what">New functions built straight into the tools we already use, so nobody has to wait for someone else to make them.</p>
+            </div>
+            <div class="sys__scene sc-tool" aria-hidden="true">
+              <div class="sc-tool__window">
+                <div class="sc-tool__rail"><i></i><i></i><i></i><i></i></div>
+                <div class="sc-tool__canvas">
+                  <div class="sc-tool__art">
+                    <span>Take a seat.</span>
+                    <span lang="sv">Slå dig ner.</span>
+                  </div>
+                </div>
+                <div class="sc-tool__panel">
+                  <strong>Translate</strong>
+                  <span>English</span>
+                  <span>Svenska</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -583,9 +609,8 @@
 
 
   <!-- ========================================================================
-       BRAND & WEB — one thread from identity to website. Panels widen on
-       hover or focus. PLACEHOLDERS: swap each <picture> for the brand's own
-       film or stills.
+       BRAND & WEB — how I work with a brand, as three cards that pile up.
+       The two clients are examples in the text, not links.
        ======================================================================== -->
   <section id="brand" class="section canvas-host" data-ground="light" aria-labelledby="brand-title">
     <canvas class="particles" data-particles aria-hidden="true"></canvas>
@@ -599,34 +624,53 @@
       <div class="thread-intro" data-reveal="stagger">
         <h2 class="t-title-compact" id="brand-title">One thread, from logo to website.</h2>
         <p class="t-body-l muted">
-          I like to put the message into the design itself. Then I carry it
-          through a design system and out onto the website, so everything a
-          brand says looks and sounds like one voice.
+          I like to put the message into the design itself, then build on it
+          until everything a brand says looks and sounds like one voice.
         </p>
       </div>
 
-      <div class="reel" data-reveal="media">
-        <a class="reel__panel" href="work/aros-auto/">
-          <div class="reel__media"><picture><source srcset="assets/media/aros-auto.webp" type="image/webp"><img src="assets/media/aros-auto.jpg" alt="" loading="lazy" decoding="async"></picture></div>
-          <span class="reel__info">
-            <span class="reel__name">Aros Auto <span aria-hidden="true">→</span></span>
-            <span class="reel__what">A new identity carried into a design system and a fifty page site the team runs on its own.</span>
-          </span>
-        </a>
-        <a class="reel__panel" href="work/#logimark">
-          <div class="reel__media"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="" loading="lazy" decoding="async"></picture></div>
-          <span class="reel__info">
-            <span class="reel__name">Logimark <span aria-hidden="true">→</span></span>
-            <span class="reel__what">An identity built around the markings the client puts on things for a living.</span>
-          </span>
-        </a>
-        <a class="reel__panel" href="work/">
-          <div class="reel__media"><picture><source srcset="assets/media/friends-agenda.webp" type="image/webp"><img src="assets/media/friends-agenda.jpg" alt="" loading="lazy" decoding="async"></picture></div>
-          <span class="reel__info">
-            <span class="reel__name">Friends Agenda <span aria-hidden="true">→</span></span>
-            <span class="reel__what">Editorial layouts and a site that read like the same magazine.</span>
-          </span>
-        </a>
+      <div class="pile" data-scene>
+        <article class="pile__card">
+          <div class="pile__text">
+            <h3 class="pile__title">It starts with what the brand needs to say.</h3>
+            <p>
+              Before I draw anything I want to know who it's for and what they
+              should feel. Logimark puts markings on things for a living, so
+              that became the idea their whole identity grew from.
+            </p>
+          </div>
+          <div class="pile__media"><picture><source srcset="assets/media/logimark.webp" type="image/webp"><img src="assets/media/logimark.jpg" alt="The Logimark site on a laptop, with its diagonal marking pattern" width="1800" height="1350" loading="lazy" decoding="async"></picture></div>
+        </article>
+
+        <article class="pile__card" data-ground="dark">
+          <div class="pile__text">
+            <h3 class="pile__title">Then it becomes a system.</h3>
+            <p>
+              Colours, type, shapes and a way to pick photos, all pulling in
+              the same direction. For Aros Auto, one cut corner with an arrow
+              ended up on every card.
+            </p>
+          </div>
+          <div class="pile__media kit" role="img" aria-label="Parts of the Aros Auto design system: logo, orange, off white and dark blue, the typeface Lato, the cut corner card and two car photos">
+            <div class="kit__logo"><img src="assets/media/aros/logo.webp" alt="" width="375" height="120" loading="lazy" decoding="async"></div>
+            <div class="kit__shape"><span>Kontakta oss</span><i><svg viewBox="0 0 12 12"><path d="M 1 11 L 11 1 M 3 1 H 11 V 9"/></svg></i></div>
+            <div class="kit__type">Aa</div>
+            <div class="kit__photo"><img src="assets/media/aros/photo-1.webp" alt="" width="266" height="266" loading="lazy" decoding="async"></div>
+            <div class="kit__photo"><img src="assets/media/aros/photo-2.webp" alt="" width="266" height="266" loading="lazy" decoding="async"></div>
+          </div>
+        </article>
+
+        <article class="pile__card">
+          <div class="pile__text">
+            <h3 class="pile__title">The website speaks the same language.</h3>
+            <p>
+              I design the site from the same parts, so the brand carries on
+              past the logo. Whoever takes over can add new pages without
+              losing the thread.
+            </p>
+          </div>
+          <div class="pile__media"><img src="assets/media/aros/ipad.webp" alt="An Aros Auto page on a tablet, built from the same colours and cut corner cards" width="1800" height="1350" loading="lazy" decoding="async"></div>
+        </article>
       </div>
 
       <p class="work__more" data-reveal="fade">
