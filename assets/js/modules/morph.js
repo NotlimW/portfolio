@@ -1,31 +1,31 @@
 /**
  * morph.js — Brand: one set of shapes that the scroll turns from a message
- * into a system, into a website, and finally sets into the laptop it lives on.
+ * into a system and then into a website.
  *
- * Four moves across the pin:
+ * Five moves across the pin:
  *   words   the block warms up, sharpens and rounds its corners, as its words
  *           are read
  *   kit     the block shrinks to its place and the other parts join it
- *   site    the same parts move to where they sit on the real page
- *   device  the camera pulls back; the page follows the screen in the photo
- *           (matrix3d through its four corners)
+ *   site    the same parts move to where they sit on the page
+ *   window  the page settles into a browser window on the brand's own ground
+ *   phone   the phone version comes up beside it, and scrolls with the rest
  *
- * Upright windows use the tablet photo, wide ones the laptop. Without motion
- * the CSS shows the finished kit and the photo, and this does nothing.
+ * Upright windows get a taller page. Without motion the CSS shows the finished
+ * kit and a still of the website, and this does nothing.
  */
 
 import { onScroll } from "./smooth-scroll.js";
 
 const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 34rem)";
 
-/* Tiles as [x, y, width, height] in % of the page. `quad` is the corners of
-   the empty screen in the photo, in photo pixels. */
-export const WIDE = {
+/* Tiles as [x, y, width, height] in % of the page. `rest` is the page's scale
+   in its window, `bar` the window's top bar in % of the page width, `phone`
+   the phone's height as a share of the page. */
+const WIDE = {
   aspect: 1.75,
-  photo: [1800, 1350],
-  quad: [[915.5, 473.5], [1597.1, 511], [1543.9, 947.3], [858, 888]],
-  look: [0.63, 0.6],
-  zoom: 1.12,
+  rest: 0.82,
+  bar: 3.6,
+  phone: 0.8,
   radius: 1.3,
   kit: {
     logo: [0, 0, 36, 31], type: [0, 33.4, 17.3, 31], ink: [18.7, 33.4, 17.3, 31],
@@ -39,10 +39,9 @@ export const WIDE = {
 
 const TALL = {
   aspect: 0.772,
-  photo: [1800, 1350],
-  quad: [[1005.8, 208.3], [1415.3, 575.9], [929.7, 1116.3], [520, 750.1]],
-  look: [0.5, 0.5],
-  zoom: 1,
+  rest: 0.86,
+  bar: 6.4,
+  phone: 0.6,
   radius: 2.4,
   kit: {
     logo: [0, 0, 60, 20], type: [62.5, 0, 37.5, 20], photo: [0, 21.9, 100, 46],
@@ -70,7 +69,9 @@ const MOVES = {
   round: [0.15, 0.24],
   kit: [0.26, 0.46],
   site: [0.54, 0.68],
-  device: [0.73, 0.93],
+  window: [0.72, 0.84],
+  phone: [0.77, 0.89],
+  read: [0.89, 1],
 };
 
 const cleanups = [];
@@ -79,31 +80,16 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const part = (p, [from, to]) => clamp01((p - from) / (to - from));
 
-/** matrix3d that takes a w × h box onto four corners. */
-export function project(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
-  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3;
-  const dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
-  const det = dx1 * dy2 - dx2 * dy1;
-  const g = (sx * dy2 - dx2 * sy) / det;
-  const k = (dx1 * sy - sx * dy1) / det;
-  return `matrix3d(${[
-    (x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w,
-    (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h,
-    0, 0, 1, 0,
-    x0, y0, 0, 1,
-  ].map((n) => +n.toFixed(7)).join()})`;
-}
-
 export function init(root = document) {
   const el = root.querySelector("[data-morph]");
   if (!el) return () => {};
 
   const live = window.matchMedia(LIVE);
   const page = el.querySelector(".morph__page");
-  const shots = { wide: el.querySelector(".morph__shot--wide"), tall: el.querySelector(".morph__shot--tall") };
+  const phone = el.querySelector(".morph__phone");
   const texts = [...el.querySelectorAll(".morph__text")];
   const tiles = Object.fromEntries(Object.keys(ENTRY).map((name) => [name, el.querySelector(`.kit__${name}`)]));
-  const styled = [page, ...Object.values(shots), ...Object.values(tiles)];
+  const styled = [page, phone, ...Object.values(tiles)];
 
   let m = null;      // measurements, taken again on resize
   let last = -1;
@@ -122,34 +108,28 @@ export function init(root = document) {
     const h = w / set.aspect;
     const box = { w, h, x: (vw - w) / 2, y: top + (room[1] - h) / 2 };
 
-    /* The photo at rest: over the whole window, or under the text when tall. */
-    const [pw, ph] = set.photo;
-    const frameY = tall ? top : 0;
-    const scale = Math.max(vw / pw, (vh - frameY) / ph) * set.zoom;
-    const mid = [0, 1].map((i) => set.quad.reduce((n, q) => n + q[i], 0) / 4);
-    const hold = (want, size, from, to) => Math.min(from, Math.max(to - size, want));
-    const rest = {
-      scale,
-      x: hold(vw * set.look[0] - mid[0] * scale, pw * scale, 0, vw),
-      y: hold(frameY + (vh - frameY) * set.look[1] - mid[1] * scale, ph * scale, frameY, vh),
-    };
-    /* And up close, the screen just inside the flat page, clear of the text. */
-    const near = 0.8 * (w / Math.hypot(set.quad[1][0] - set.quad[0][0], set.quad[1][1] - set.quad[0][1]));
-    const close = { scale: near, x: box.x + w / 2 - mid[0] * near, y: box.y + h / 2 - mid[1] * near };
+    /* The window and the phone at rest share the box the flat page had. */
+    const s = set.rest;
+    const barH = (set.bar / 100) * w * s;
+    const rest = { s, x: box.x, y: box.y + barH + (h - h * s - barH) / 2 };
+    const ph = h * set.phone;
+    const pw = ph * 0.48;
 
     el.dataset.morph = tall ? "tall" : "wide";
     page.style.width = `${w}px`;
     page.style.height = `${h}px`;
-    el.style.setProperty("--frame-y", `${frameY}px`);
-    m = { vw, vh, set, box, rest, close, shot: tall ? shots.tall : shots.wide };
+    phone.style.width = `${pw}px`;
+    phone.style.height = `${ph}px`;
+    m = { vw, vh, set, box, rest, dock: [box.x + w - pw, box.y + h - ph] };
     last = -1;
   };
 
   const draw = (p) => {
-    const { vw, vh, set, box, rest, close, shot } = m;
+    const { vw, vh, set, box, rest, dock } = m;
     const at = Object.fromEntries(Object.entries(MOVES).map(([k, v]) => [k, part(p, v)]));
     const site = smooth(at.site);
-    const device = smooth(at.device);
+    const framed = smooth(at.window);
+    const called = smooth(at.phone);
     const round = smooth(at.round);
     const r = (set.radius / 100) * box.w;
 
@@ -164,7 +144,7 @@ export function init(root = document) {
         /* It starts as the whole window. */
         const inset = round * Math.min(vw, vh) * 0.022;
         from = [inset - box.x, inset - box.y, vw - inset * 2, vh - inset * 2];
-        radius = lerp(round * Math.min(vw, vh) * 0.075, r, k);
+        radius = lerp(round * Math.min(vw, vh) * 0.026, r, k);
         el.style.setProperty("--kit", k.toFixed(3));
       }
       const [x, y, w, h] = from.map((v, i) => lerp(lerp(v, b[i], k), c[i], site));
@@ -174,26 +154,14 @@ export function init(root = document) {
       tile.style.borderRadius = `${radius.toFixed(1)}px`;
     }
 
-    /* The camera: scale runs on a curve of its own, so the pull feels even. */
-    const scale = close.scale * (rest.scale / close.scale) ** device;
-    const q = (scale - close.scale) / (rest.scale - close.scale || 1);
-    const x = lerp(close.x, rest.x, q);
-    const y = lerp(close.y, rest.y, q);
-    shot.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale.toFixed(5)})`;
-
-    if (device > 0) {
-      const flat = [[0, 0], [box.w, 0], [box.w, box.h], [0, box.h]].map(([a, b]) => [a + box.x, b + box.y]);
-      page.style.transform = project(box.w, box.h, set.quad.map(([a, b], i) => [
-        lerp(flat[i][0], a * scale + x, device),
-        lerp(flat[i][1], b * scale + y, device),
-      ]));
-    } else {
-      page.style.transform = `translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px)`;
-    }
+    const px = lerp(box.x, rest.x, framed);
+    const py = lerp(box.y, rest.y, framed);
+    page.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${lerp(1, rest.s, framed).toFixed(4)})`;
+    phone.style.transform = `translate(${dock[0].toFixed(1)}px, ${lerp(vh + 40, dock[1], called).toFixed(1)}px)`;
 
     const vars = {
       "--warm": at.warm, "--clear": at.clear, "--round": at.round, "--site": site,
-      "--shot": clamp01(at.device * 5),
+      "--window": framed, "--read": smooth(at.read),
     };
     for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v.toFixed(3));
 
