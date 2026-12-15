@@ -209,7 +209,7 @@
   }
 
   .sc-formats { background: #141210; }
-  .sc-formats > .ad-brew { opacity: calc(1 - var(--k)); }
+  .sc-formats > .ad-lens { opacity: calc(1 - var(--k)); }
 
   .sc-format {
     position: absolute;
@@ -254,24 +254,24 @@
     .sc-format--wide span { left: var(--sp-2); right: auto; }
   }
 
-  /* A coffee ad that lays itself out for the box it is in. */
+  /* A camera ad that lays itself out for the box it is in. */
   .sys__scene {
-    --brew-ground: #E9E7E2;
-    --brew-ink: #17120E;
+    --lens-ground: #E6E7EA;
+    --lens-ink: #111113;
   }
 
   .ad-defs { position: absolute; }
 
-  .ad-brew {
+  .ad-lens {
     container-type: size;
     position: absolute;
     inset: 0;
     overflow: clip;
-    background: var(--brew-ground);
-    color: var(--brew-ink);
+    background: var(--lens-ground);
+    color: var(--lens-ink);
   }
 
-  .ad-brew svg {
+  .ad-lens svg {
     --size: 150cqw;
     position: absolute;
     left: 50%;
@@ -282,36 +282,47 @@
     transform: translate(-50%, calc(-58% + (1 - var(--open)) * 30%));
   }
 
-  .cup__shade { transform: rotate(calc(-35deg + var(--t) * 95deg)); transform-origin: 100px 100px; }
-  .cup__handle { transform: rotate(calc(-62deg + var(--t) * 38deg)); transform-origin: 100px 100px; }
+  .lens__ring { transform: rotate(calc(var(--t) * 70deg)); transform-origin: 100px 100px; }
 
-  .ad-brew p,
-  .ad-brew small { position: absolute; left: 7cqw; }
+  .lens__iris {
+    transform: rotate(calc(var(--t) * 40deg)) scale(calc(0.3 + var(--t) * 0.68));
+    transform-origin: 100px 100px;
+  }
 
-  .ad-brew p {
+  .lens__text {
+    fill: #D6D8DE;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .ad-lens p,
+  .ad-lens small { position: absolute; left: 7cqw; }
+
+  .ad-lens p {
     top: 7cqw;
-    font-size: 23cqw;
+    font-size: 20cqw;
     font-weight: var(--fw-medium);
     line-height: 0.95;
     letter-spacing: -0.045em;
   }
 
-  .ad-brew small { top: 55cqw; font-size: 5.4cqw; line-height: 1; }
+  .ad-lens small { top: 49cqw; font-size: 5.4cqw; line-height: 1; }
 
-  /* Towards square: the cup moves into the corner. */
+  /* Towards square: the lens moves into the corner. */
   @container (min-aspect-ratio: 7 / 10) {
-    .ad-brew svg { --size: 130cqw; left: 74%; }
-    .ad-brew p { font-size: 19cqw; }
-    .ad-brew small { top: 46cqw; font-size: 4cqw; }
+    .ad-lens svg { --size: 130cqw; left: 74%; }
+    .ad-lens p { font-size: 19cqw; }
+    .ad-lens small { top: 46cqw; font-size: 4cqw; }
   }
 
-  /* Landscape: words left, cup right. */
+  /* Landscape: words left, lens right. */
   @container (min-aspect-ratio: 13 / 10) {
-    .ad-brew svg { --size: 168cqh; left: 77%; }
-    .ad-brew p,
-    .ad-brew small { left: 7cqh; }
-    .ad-brew p { top: 7cqh; font-size: 25cqh; }
-    .ad-brew small { top: 58cqh; font-size: 5cqh; }
+    .ad-lens svg { --size: 168cqh; left: 77%; }
+    .ad-lens p,
+    .ad-lens small { left: 7cqh; }
+    .ad-lens p { top: 7cqh; font-size: 25cqh; }
+    .ad-lens small { top: 58cqh; font-size: 5cqh; }
   }
 
   /* ---- Two comments on an ad, then the next version of it. */
@@ -432,8 +443,11 @@
       + clamp(0, (var(--t) - 0.42) * 6, 1)
       + clamp(0, (var(--t) - 0.72) * 6, 1)
     );
-    background: var(--c-sun);
+    background: #141210;
+    color: var(--c-paper);
   }
+
+  .sc-reel .sc-pick { color: var(--c-ink); }
 
   .sc-reel p {
     --d: calc(var(--i) - var(--pick));

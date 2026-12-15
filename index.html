@@ -25,7 +25,7 @@
     }
   }, 4000);
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=8a767bcd">
+<link rel="stylesheet" href="assets/css/main.css?v=e0a660ca">
 <script type="importmap">{"imports":{"./assets/js/modules/ai-flow.js":"./assets/js/modules/ai-flow.js?v=b3bbe131","./assets/js/modules/brand.js":"./assets/js/modules/brand.js?v=fe1dfc6b","./assets/js/modules/copy.js":"./assets/js/modules/copy.js?v=ebb38ee8","./assets/js/modules/counter.js":"./assets/js/modules/counter.js?v=82df2773","./assets/js/modules/cursor.js":"./assets/js/modules/cursor.js?v=c7df753d","./assets/js/modules/depth.js":"./assets/js/modules/depth.js?v=8d8c3116","./assets/js/modules/fit.js":"./assets/js/modules/fit.js?v=992712fa","./assets/js/modules/giants.js":"./assets/js/modules/giants.js?v=2409d12b","./assets/js/modules/logos.js":"./assets/js/modules/logos.js?v=e64e045c","./assets/js/modules/masonry.js":"./assets/js/modules/masonry.js?v=64912910","./assets/js/modules/menu.js":"./assets/js/modules/menu.js?v=4c20524b","./assets/js/modules/morph.js":"./assets/js/modules/morph.js?v=e8438f00","./assets/js/modules/motion-prefs.js":"./assets/js/modules/motion-prefs.js?v=7cfa71ef","./assets/js/modules/nav.js":"./assets/js/modules/nav.js?v=0d2fe972","./assets/js/modules/parallax.js":"./assets/js/modules/parallax.js?v=9dad427a","./assets/js/modules/particles.js":"./assets/js/modules/particles.js?v=5f79e4bd","./assets/js/modules/preview.js":"./assets/js/modules/preview.js?v=3bbe6344","./assets/js/modules/projects.js":"./assets/js/modules/projects.js?v=4452db18","./assets/js/modules/reveal.js":"./assets/js/modules/reveal.js?v=db411024","./assets/js/modules/scene.js":"./assets/js/modules/scene.js?v=6992ccfe","./assets/js/modules/smooth-scroll.js":"./assets/js/modules/smooth-scroll.js?v=5158a3dd","./assets/js/modules/split.js":"./assets/js/modules/split.js?v=d66fc56b","./assets/js/modules/statement.js":"./assets/js/modules/statement.js?v=516e5dbf","./assets/js/modules/sys.js":"./assets/js/modules/sys.js?v=0ca416c9","./assets/js/modules/thread.js":"./assets/js/modules/thread.js?v=b180b926","./assets/js/modules/timeline.js":"./assets/js/modules/timeline.js?v=38b8d598","./assets/js/modules/track.js":"./assets/js/modules/track.js?v=05b2ee53","./assets/js/modules/typeset.js":"./assets/js/modules/typeset.js?v=34704f23","./assets/js/modules/wall.js":"./assets/js/modules/wall.js?v=1baff4d6","./assets/js/modules/work.js":"./assets/js/modules/work.js?v=19031396","./assets/js/vendor.js":"./assets/js/vendor.js?v=55c1b18e"}}</script>
 <script type="module" src="assets/js/main.js?v=083d6445"></script>
 <!-- /include -->
@@ -546,31 +546,36 @@
         <div class="shell sys__frame">
 
           <div class="sys__step" data-active>
-            <!-- Demo work: a made up coffee brand, drawn here so every format
-                 can lay itself out. The light turns round the cup like a
-                 morning. -->
+            <!-- Demo work: a made up night camera, drawn here so every format can
+                 lay itself out. The ring turns and the iris opens on scroll. -->
             <div class="sys__scene sc-formats" aria-hidden="true">
               <svg width="0" height="0" class="ad-defs"><defs>
-                <radialGradient id="cup-shade"><stop offset="0.55" stop-color="#2A2622" stop-opacity="0.5"/><stop offset="1" stop-color="#2A2622" stop-opacity="0"/></radialGradient>
-                <linearGradient id="cup-plate" x1="0.15" y1="0.1" x2="0.85" y2="0.95"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3D0CA"/></linearGradient>
-                <linearGradient id="cup-well" x1="0.15" y1="0.1" x2="0.85" y2="0.95"><stop offset="0" stop-color="#CFCCC5"/><stop offset="1" stop-color="#FAF9F7"/></linearGradient>
-                <radialGradient id="cup-coffee" cx="0.42" cy="0.38"><stop offset="0" stop-color="#4A2413"/><stop offset="0.7" stop-color="#2A130A"/><stop offset="0.9" stop-color="#5E3018"/><stop offset="0.97" stop-color="#B0703C"/><stop offset="1" stop-color="#7A4522"/></radialGradient>
+                <radialGradient id="lens-shade"><stop offset="0.6" stop-color="#15171C" stop-opacity="0.55"/><stop offset="1" stop-color="#15171C" stop-opacity="0"/></radialGradient>
+                <linearGradient id="lens-metal" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0" stop-color="#6A6C73"/><stop offset="0.35" stop-color="#2B2C30"/><stop offset="0.7" stop-color="#131315"/><stop offset="1" stop-color="#3A3B40"/></linearGradient>
+                <linearGradient id="lens-step" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0" stop-color="#0A0A0C"/><stop offset="0.6" stop-color="#1C1D20"/><stop offset="1" stop-color="#54565D"/></linearGradient>
+                <radialGradient id="lens-glass" cx="0.5" cy="0.5"><stop offset="0" stop-color="#04050A"/><stop offset="0.5" stop-color="#080B18"/><stop offset="0.78" stop-color="#16244A"/><stop offset="0.92" stop-color="#2B2350"/><stop offset="1" stop-color="#08080C"/></radialGradient>
+                <linearGradient id="lens-blade" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0" stop-color="#33363F"/><stop offset="1" stop-color="#0B0C10"/></linearGradient>
+                <linearGradient id="lens-sky" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0" stop-color="#DCE8FF" stop-opacity="0.62"/><stop offset="0.5" stop-color="#9DB6F2" stop-opacity="0.12"/><stop offset="1" stop-color="#9DB6F2" stop-opacity="0"/></linearGradient>
+                <path id="lens-text" d="M 100 29 A 71 71 0 1 1 99.9 29"/>
                 <radialGradient id="lane-shade"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></radialGradient>
-              </defs><symbol id="ad-cup" viewBox="-30 -30 260 260">
-                <g class="cup__shade"><circle cx="122" cy="100" r="122" fill="url(#cup-shade)"/></g>
-                <circle cx="100" cy="100" r="98" fill="url(#cup-plate)"/>
-                <circle cx="100" cy="100" r="76" fill="url(#cup-well)"/>
-                <circle cx="100" cy="100" r="74.5" fill="url(#cup-plate)"/>
-                <g class="cup__shade"><circle cx="111" cy="100" r="74" fill="url(#cup-shade)" opacity="0.7"/></g>
-                <g class="cup__handle"><rect x="140" y="91.5" width="46" height="17" rx="8.5" fill="#E9E7E2"/><rect x="140" y="93" width="44" height="6" rx="3" fill="#FFF"/></g>
-                <circle cx="100" cy="100" r="60" fill="url(#cup-plate)"/>
-                <circle cx="100" cy="100" r="56.5" fill="url(#cup-well)"/>
-                <circle cx="100" cy="100" r="50" fill="url(#cup-coffee)"/>
+              </defs><symbol id="ad-lens" viewBox="-30 -30 260 260">
+                <circle cx="108" cy="114" r="122" fill="url(#lens-shade)"/>
+                <circle cx="100" cy="100" r="98" fill="url(#lens-metal)"/>
+                <g class="lens__ring"><circle cx="100" cy="100" r="91" fill="none" stroke="#08080A" stroke-width="9" stroke-dasharray="1.5 1.36"/></g>
+                <circle cx="100" cy="100" r="84" fill="url(#lens-step)"/><circle cx="100" cy="100" r="82" fill="#131316"/>
+                <text class="lens__text"><textPath href="#lens-text">SKYMMA ONE&#160;&#160;&#160;&#160;35 MM&#160;&#160;F/1.2&#160;&#160;&#160;&#160;NIGHT LENS</textPath></text>
+                <circle cx="100" cy="100" r="64" fill="url(#lens-step)"/><circle cx="100" cy="100" r="61" fill="url(#lens-metal)"/><circle cx="100" cy="100" r="58.5" fill="url(#lens-glass)"/>
+                <circle cx="100" cy="100" r="44" fill="none" stroke="#5E7BD0" stroke-opacity="0.35" stroke-width="0.8"/><circle cx="100" cy="100" r="37" fill="url(#lens-step)"/>
+                <circle cx="100" cy="100" r="34" fill="url(#lens-blade)"/><path d="M 109.0 100.0 L 118.0 125.2 M 105.6 107.0 L 91.5 129.8 M 98.0 108.8 L 71.4 112.0 M 91.9 103.9 L 72.8 85.1 M 91.9 96.1 L 94.7 69.5 M 98.0 91.2 L 120.6 76.8 M 105.6 93.0 L 131.0 101.6" stroke="#000" stroke-opacity="0.55" stroke-width="0.7"/>
+                <path class="lens__iris" d="M 130.0 100.0 L 118.7 123.5 L 93.3 129.2 L 73.0 113.0 L 73.0 87.0 L 93.3 70.8 L 118.7 76.5 Z" fill="#020308"/>
+                <path d="M 52 84 A 51 51 0 0 1 98 49 A 60 60 0 0 0 64 92 Z" fill="url(#lens-sky)"/>
+                <ellipse cx="124" cy="132" rx="11" ry="7" transform="rotate(-40 124 132)" fill="#8C6BE8" opacity="0.28"/>
+                <ellipse cx="84" cy="80" rx="5" ry="3.4" transform="rotate(-40 84 80)" fill="#FFF" opacity="0.75"/>
               </symbol></svg>
-              <div class="ad-brew"><svg viewBox="0 0 200 200"><use href="#ad-cup"/></svg><p>Rise<br>slowly.</p><small>Morgon filter coffee</small></div>
-              <div class="sc-format sc-format--tall"><div class="ad-brew"><svg viewBox="0 0 200 200"><use href="#ad-cup"/></svg><p>Rise<br>slowly.</p><small>Morgon filter coffee</small></div><span>9:16</span></div>
-              <div class="sc-format sc-format--feed"><div class="ad-brew"><svg viewBox="0 0 200 200"><use href="#ad-cup"/></svg><p>Rise<br>slowly.</p><small>Morgon filter coffee</small></div><span>4:5</span></div>
-              <div class="sc-format sc-format--wide"><div class="ad-brew"><svg viewBox="0 0 200 200"><use href="#ad-cup"/></svg><p>Rise<br>slowly.</p><small>Morgon filter coffee</small></div><span>16:9</span></div>
+              <div class="ad-lens"><svg viewBox="0 0 200 200"><use href="#ad-lens"/></svg><p>See after<br>dark.</p><small>Skymma night camera</small></div>
+              <div class="sc-format sc-format--tall"><div class="ad-lens"><svg viewBox="0 0 200 200"><use href="#ad-lens"/></svg><p>See after<br>dark.</p><small>Skymma night camera</small></div><span>9:16</span></div>
+              <div class="sc-format sc-format--feed"><div class="ad-lens"><svg viewBox="0 0 200 200"><use href="#ad-lens"/></svg><p>See after<br>dark.</p><small>Skymma night camera</small></div><span>4:5</span></div>
+              <div class="sc-format sc-format--wide"><div class="ad-lens"><svg viewBox="0 0 200 200"><use href="#ad-lens"/></svg><p>See after<br>dark.</p><small>Skymma night camera</small></div><span>16:9</span></div>
             </div>
             <div class="sys__text">
               <h3 class="sys__name"><button type="button">Less manual work</button></h3>
