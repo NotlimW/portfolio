@@ -51,6 +51,7 @@
 
   .topbar__link {
     position: relative;
+    white-space: nowrap;
     color: var(--text-muted);
     transition: color var(--d-micro) var(--e-micro);
   }
@@ -78,6 +79,8 @@
   @media (max-width: 30rem) {
     .topbar { gap: var(--sp-4); }
     .topbar__links { gap: var(--sp-4); font-size: var(--fs-label); }
+    /* No room for four links; the name beside them already leads home. */
+    .topbar__link:first-child { display: none; }
   }
 
   /* ==========================================================================
