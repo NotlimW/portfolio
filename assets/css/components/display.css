@@ -40,7 +40,7 @@
      giants only. */
   .row-item__title,
   .sys__name,
-  .pile__title {
+  .morph__text h3 {
     font-family: var(--font-sans);
     font-weight: var(--fw-medium);
     font-variation-settings: normal;

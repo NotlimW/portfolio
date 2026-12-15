@@ -37,6 +37,7 @@ import * as wall from "./modules/wall.js";
 import * as counter from "./modules/counter.js";
 import * as track from "./modules/track.js";
 import * as sys from "./modules/sys.js";
+import * as morph from "./modules/morph.js";
 import { scrollTo } from "./modules/smooth-scroll.js";
 
 /** smooth-scroll first — it is the dependency, not a peer. */
@@ -69,6 +70,7 @@ const modules = [
   brand,
   work,
   sys,
+  morph,
 ];
 
 const teardown = [];
