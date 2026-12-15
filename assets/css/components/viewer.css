@@ -1,0 +1,258 @@
+/* ==========================================================================
+   VIEWER — a picture or film from the creative wall, opened up.
+   modules/viewer.js moves the picture; the ground and controls fade here.
+   ========================================================================== */
+@layer components {
+
+  /* ---- The way in: a button over the whole tile. */
+  .creative-wall__open {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .creative-wall__open:focus-visible {
+    outline: 2px solid var(--c-ink);
+    outline-offset: -6px;
+    box-shadow: inset 0 0 0 4px var(--c-paper);
+  }
+
+  .creative-wall__frame { transition: scale var(--d-micro) var(--e-micro); }
+  .creative-wall__frame:has(.creative-wall__open:active) { scale: 0.985; }
+
+  .creative-wall__media :is(img, video) { transition: scale var(--d-reveal) var(--e-reveal); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .creative-wall__frame:hover .creative-wall__media :is(img, video) { scale: 1.025; }
+  }
+
+  /* ---- The popup */
+  .viewer {
+    --edge: var(--sp-4);       /* air at the sides */
+    --head: 5rem;              /* room for the close button */
+    --foot: var(--sp-6);
+    --bar: 0rem;
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--head) 0 var(--foot);
+    border: 0;
+    overflow: hidden;
+    background: none;
+    color: var(--c-paper);
+    outline: none;
+  }
+
+  .viewer[data-film] { --bar: 4.25rem; }
+
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+  }
+
+  .viewer::backdrop { background: none; }
+
+  @media (min-width: 48rem) {
+    .viewer { --edge: 6rem; --head: var(--sp-12); --foot: var(--sp-12); }
+  }
+
+  /* A phone on its side: the picture needs all the height there is. */
+  @media (max-height: 30rem) {
+    .viewer { --head: var(--sp-4); --foot: var(--sp-4); }
+  }
+
+  .viewer__ground {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--c-ink) 58%, transparent);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    transition: opacity 0.36s var(--e-micro);
+  }
+
+  .viewer__media {
+    --round: var(--r-lg);
+
+    position: relative;
+    flex: none;
+    width: min(100vw - 2 * var(--edge), (100vh - var(--head) - var(--foot) - var(--bar)) * var(--ar, 1));
+    width: min(100vw - 2 * var(--edge), (100dvh - var(--head) - var(--foot) - var(--bar)) * var(--ar, 1));
+    aspect-ratio: var(--ar, 1);
+    transform-origin: 50% 50%;
+    will-change: transform, clip-path;
+  }
+
+  .viewer__media > * {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .viewer__media > video { cursor: pointer; }
+
+  /* ---- The controls: in a beat after the picture sets off, out at once. */
+  .viewer__bar,
+  .viewer__close {
+    opacity: 0;
+    transition: opacity var(--d-fast) var(--e-micro),
+                translate var(--d-fast) var(--e-micro);
+  }
+
+  .viewer__bar { translate: 0 0.5rem; }
+
+  .viewer[data-state="open"] :is(.viewer__ground, .viewer__bar, .viewer__close) { opacity: 1; translate: 0 0; }
+
+  .viewer[data-state="open"] :is(.viewer__bar, .viewer__close) {
+    transition-duration: var(--d-short);
+    transition-delay: 0.22s;
+    transition-timing-function: var(--e-reveal);
+  }
+
+  .viewer__bar {
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: var(--sp-2);
+    width: min(100vw - 2rem, 34rem);
+    height: 3.25rem;
+    padding-inline: var(--sp-1);
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--c-ink-deep) 62%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-paper) 14%, transparent);
+  }
+
+  .viewer[data-film] .viewer__bar { display: flex; }
+
+  .viewer__btn {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--d-micro) var(--e-micro), scale var(--d-fast) var(--e-micro);
+  }
+
+  .viewer__btn:active { scale: 0.94; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .viewer__btn:hover { background: color-mix(in srgb, var(--c-paper) 14%, transparent); }
+  }
+
+  .viewer :is(.viewer__btn, .viewer__range):focus-visible {
+    outline: 2px solid var(--c-paper);
+    outline-offset: 2px;
+  }
+
+  .viewer__icon {
+    grid-area: 1 / 1;
+    width: 1.375rem;
+    height: 1.375rem;
+    transition: opacity var(--d-fast) var(--e-micro), scale var(--d-fast) var(--e-micro);
+  }
+
+  .viewer[data-playing] [data-icon="play"],
+  .viewer:not([data-playing]) [data-icon="pause"],
+  .viewer[data-muted] [data-icon="sound"],
+  .viewer:not([data-muted]) [data-icon="muted"] { opacity: 0; scale: 0.8; }
+
+  .viewer__time {
+    flex: none;
+    font-size: var(--fs-label);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .viewer__close {
+    position: absolute;
+    top: max(var(--sp-4), env(safe-area-inset-top));
+    right: var(--sp-4);
+    background: color-mix(in srgb, var(--c-ink-deep) 62%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-paper) 14%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .viewer__close { top: var(--sp-6); right: var(--sp-6); width: 3rem; height: 3rem; }
+  }
+
+  /* ---- Sliders: a thin line with a knob, easy to grab. */
+  .viewer__range {
+    --line: linear-gradient(to right,
+      currentColor calc(var(--fill, 0) * 100%),
+      color-mix(in srgb, var(--c-paper) 28%, transparent) 0);
+
+    flex: 1 1 0;
+    min-width: 0;
+    height: 2.75rem;
+    margin: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    touch-action: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .viewer__range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--line); }
+  .viewer__range::-moz-range-track { height: 4px; border-radius: 4px; background: var(--line); }
+
+  .viewer__range::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: currentColor;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: scale var(--d-fast) var(--e-micro);
+  }
+
+  .viewer__range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: currentColor; }
+  .viewer__range:active::-webkit-slider-thumb { scale: 1.2; }
+
+  .viewer__volume { flex: 0 0 5rem; margin-right: var(--sp-4); }
+  .viewer[data-fixed-volume] .viewer__volume { display: none; }
+
+  @media (max-width: 29.99rem) {
+    .viewer__volume { flex-basis: 3.5rem; margin-right: var(--sp-3); }
+  }
+
+  /* The pointer's yellow dot stays out of the popup. */
+  .is-viewer-open .cursor { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewer__ground { transition-duration: 0.18s; }
+    .viewer[data-state="open"] :is(.viewer__bar, .viewer__close) { transition-delay: 0s; }
+    .creative-wall__frame:hover .creative-wall__media :is(img, video),
+    .creative-wall__frame:has(.creative-wall__open:active) { scale: 1; }
+  }
+}

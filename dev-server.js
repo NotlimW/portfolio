@@ -65,10 +65,24 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  res.writeHead(200, {
+  const headers = {
     "Content-Type": MIME[path.extname(filePath)] || "application/octet-stream",
     "Cache-Control": "no-store",
-  });
+    "Accept-Ranges": "bytes",
+  };
+
+  // Films ask for a part at a time; without this they cannot be scrubbed.
+  const { size } = fs.statSync(filePath);
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+  if (range && Number(range[1]) < size) {
+    const start = Number(range[1]);
+    const end = range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    res.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+    fs.createReadStream(filePath, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, { ...headers, "Content-Length": size });
   fs.createReadStream(filePath).pipe(res);
 });
 

@@ -26,6 +26,7 @@ import * as depth from "./modules/depth.js";
 import * as logos from "./modules/logos.js";
 import * as projects from "./modules/projects.js";
 import * as masonry from "./modules/masonry.js";
+import * as viewer from "./modules/viewer.js";
 import * as nav from "./modules/nav.js";
 import * as menu from "./modules/menu.js";
 import * as cursor from "./modules/cursor.js";
@@ -62,6 +63,7 @@ const modules = [
   logos,
   projects,
   masonry,
+  viewer,           // after masonry: it opens the tiles where the columns put them
   track,
   counter,
   cursor,

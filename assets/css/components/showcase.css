@@ -202,14 +202,15 @@
   .sc-pick span:nth-child(3) { grid-column: 3; }
   .sc-pick span:nth-child(4) { grid-column: 4; }
 
-  /* ---- One picture fans out into every format. */
+  /* ---- One picture fans out into every format. The formats fade in a
+     little apart, so they never read as a pile. */
   .sc-formats {
     --l: clamp(0, calc((var(--t) - 0.18) * 1.5), 1);
     --k: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
   }
 
   .sc-formats { background: #141210; }
-  .sc-formats > .ad-lens { opacity: calc(1 - var(--k)); }
+  .sc-formats > .ad-lens { opacity: calc(1 - var(--l) * 2.2); }
 
   .sc-format {
     position: absolute;
@@ -219,13 +220,14 @@
     height: var(--h);
     overflow: clip;
     border-radius: var(--r-lg);
-    opacity: calc(var(--l) * 40);
+    --out: calc(0.45 + 0.55 * var(--k));
+    opacity: calc((var(--l) - 0.12) * 2.4);
     transform:
       translate(
-        calc(-50% + var(--x) * var(--k)),
-        calc(-50% + var(--y, 0cqmin) * var(--k))
+        calc(-50% + var(--x) * var(--out)),
+        calc(-50% + var(--y, 0cqmin) * var(--out))
       )
-      scale(calc(0.8 + 0.2 * var(--k)));
+      scale(calc(0.88 + 0.12 * var(--k)));
   }
 
   .sc-format span {
