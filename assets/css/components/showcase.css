@@ -208,7 +208,8 @@
     --k: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
   }
 
-  .sc-formats > .ad-brew { opacity: calc(1 - var(--k) * 0.82); }
+  .sc-formats { background: #141210; }
+  .sc-formats > .ad-brew { opacity: calc(1 - var(--k)); }
 
   .sc-format {
     position: absolute;
@@ -218,7 +219,7 @@
     height: var(--h);
     overflow: clip;
     border-radius: var(--r-lg);
-    opacity: calc(var(--l) * 14);
+    opacity: calc(var(--l) * 40);
     transform:
       translate(
         calc(-50% + var(--x) * var(--k)),
@@ -243,20 +244,20 @@
   .sc-format--wide { --w: 40.8cqmin; --h: 23cqmin;   --x: 22.7cqmin; --y: -26.7cqmin; }
   .sc-format--feed { --w: 40.8cqmin; --h: 51cqmin;   --x: 22.7cqmin; --y: 12.7cqmin; }
 
+  .sc-format--wide span { left: auto; right: var(--sp-2); }
+
   /* A wide stage has room for them side by side. */
   @container (min-aspect-ratio: 9 / 5) {
     .sc-format--tall { --w: 43.9cqmin; --h: 78cqmin; --x: -65cqmin; }
     .sc-format--feed { --w: 52cqmin;   --h: 65cqmin; --x: -13cqmin; --y: 0cqmin; }
     .sc-format--wide { --w: 70cqmin;   --h: 39.4cqmin; --x: 52cqmin; --y: 0cqmin; }
+    .sc-format--wide span { left: var(--sp-2); right: auto; }
   }
 
   /* A coffee ad that lays itself out for the box it is in. */
   .sys__scene {
-    --brew-ground: #1D4234;
-    --brew-sun: #FFC93C;
-    --brew-cream: #FBF1DF;
-    --brew-coffee: #35190F;
-    --brew-crema: #8A5230;
+    --brew-ground: #E9E7E2;
+    --brew-ink: #17120E;
   }
 
   .ad-defs { position: absolute; }
@@ -267,21 +268,22 @@
     inset: 0;
     overflow: clip;
     background: var(--brew-ground);
-    color: var(--brew-cream);
+    color: var(--brew-ink);
   }
 
   .ad-brew svg {
-    --size: 122cqw;
+    --size: 150cqw;
     position: absolute;
     left: 50%;
     top: 100%;
     width: var(--size);
     height: var(--size);
-    /* Comes up with the stage, and the handle turns as you scroll. */
-    transform:
-      translate(-50%, calc(-58% + (1 - var(--open)) * 30%))
-      rotate(calc(-70deg + var(--t) * 60deg));
+    /* Comes up with the stage. */
+    transform: translate(-50%, calc(-58% + (1 - var(--open)) * 30%));
   }
+
+  .cup__shade { transform: rotate(calc(-35deg + var(--t) * 95deg)); transform-origin: 100px 100px; }
+  .cup__handle { transform: rotate(calc(-62deg + var(--t) * 38deg)); transform-origin: 100px 100px; }
 
   .ad-brew p,
   .ad-brew small { position: absolute; left: 7cqw; }
@@ -298,14 +300,14 @@
 
   /* Towards square: the cup moves into the corner. */
   @container (min-aspect-ratio: 7 / 10) {
-    .ad-brew svg { --size: 104cqw; left: 74%; }
+    .ad-brew svg { --size: 130cqw; left: 74%; }
     .ad-brew p { font-size: 19cqw; }
     .ad-brew small { top: 46cqw; font-size: 4cqw; }
   }
 
   /* Landscape: words left, cup right. */
   @container (min-aspect-ratio: 13 / 10) {
-    .ad-brew svg { --size: 132cqh; left: 77%; }
+    .ad-brew svg { --size: 168cqh; left: 77%; }
     .ad-brew p,
     .ad-brew small { left: 7cqh; }
     .ad-brew p { top: 7cqh; font-size: 25cqh; }
@@ -335,14 +337,14 @@
 
   /* A run poster: track lanes around a setting sun. */
   .sc-ad {
-    --lane-6: #1B3A8F;
-    --lane-5: #2450B4;
-    --lane-4: #3A6BD0;
-    --lane-3: #5C8BE2;
-    --lane-2: #8BB0F0;
-    --lane-1: #BDD3F8;
+    --lane-6: #16233F;
+    --lane-5: #1D3563;
+    --lane-4: #28508F;
+    --lane-3: #3D74BF;
+    --lane-2: #6FA3E4;
+    --lane-1: #B4D2F7;
     --lane-sun: #F2F6FF;
-    background: #12256B;
+    background: #0B0F18;
     color: #F2F6FF;
   }
 
@@ -353,11 +355,11 @@
 
   .sc-ad p {
     top: 4.4cqmin;
-    font-family: var(--font-display);
-    font-size: 6cqmin;
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
+    font-size: 5.8cqmin;
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    word-spacing: 0.06em;
   }
 
   .sc-ad small { top: 17.4cqmin; font-size: max(0.625rem, 1.9cqmin); line-height: 1.2; }
@@ -372,18 +374,18 @@
   }
 
   .sc-ad--2 {
-    --lane-6: #A3262B;
-    --lane-5: #CB3A26;
-    --lane-4: #E9582A;
-    --lane-3: #F57F31;
-    --lane-2: #FBA83F;
-    --lane-1: #FFCB5C;
-    --lane-sun: #FFF0BF;
-    background: #6E1729;
-    color: #FFF0BF;
+    --lane-6: #4A130C;
+    --lane-5: #84200D;
+    --lane-4: #C93A0E;
+    --lane-3: #F2611A;
+    --lane-2: #FF9238;
+    --lane-1: #FFC878;
+    --lane-sun: #FFF4DC;
+    background: #120907;
+    color: #FFF4E4;
   }
 
-  .sc-ad--2 p { font-size: 12.4cqmin; }
+  .sc-ad--2 p { font-size: 12.2cqmin; }
   .sc-ad--2 small { top: 29.6cqmin; }
 
   .sc-note {
@@ -391,8 +393,9 @@
     z-index: 2;
     padding: var(--sp-3) var(--sp-4);
     border-radius: var(--r-xl);
-    background: var(--c-ink);
-    color: var(--c-paper);
+    background: var(--c-white);
+    color: var(--c-ink);
+    box-shadow: var(--shadow-float);
     font-size: var(--fs-small);
     line-height: 1.3;
     white-space: nowrap;
@@ -475,10 +478,10 @@
      ========================================================================== */
 
   .morph {
-    --kit-primary: #FF7350;
-    --kit-pale: #FBE3D6;
-    --kit-glow: #FFD48A;
-    --kit-ink: #35122E;
+    --kit-primary: #FF5F1F;
+    --kit-pale: #E9E9EC;
+    --kit-ink: #111113;
+    --lit: 1;
     --kit-page: var(--c-paper);
   }
 
@@ -535,6 +538,8 @@
   .morph[data-live] {
     --window: 0;
     --ground: 0;
+    /* The lamp: on as the kit lands, then dimmed from the phone. */
+    --lit: calc(clamp(0, var(--kit, 0) * 4 - 3, 1) * (1 - var(--read) * 0.86));
     --read: 0;
     position: relative;
     z-index: 1;
@@ -613,12 +618,12 @@
       left: calc(max(0px, (100% - var(--grid-max)) / 2) + var(--page-inline));
       bottom: 6.5rem;
       display: grid;
-      font-family: "Lato", var(--font-sans);
-      font-size: min(12.4vw, 17svh);
-      font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
-      color: #35122E;
+      font-size: min(12vw, 16.6svh);
+      font-weight: var(--fw-medium);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      word-spacing: 0.06em;
+      color: var(--kit-ink);
       opacity: calc(1 - var(--kit) * 12);
     }
 
@@ -635,17 +640,16 @@
   /* ---------------------------------------------------------------------
      ---- Kit --------------------------------------------------------------
      Glimt, a made up lamp brand. Its one idea is the lamp shade, a half
-     circle. --site takes each part from the kit to its place on the page.
+     circle, in black, grey and one orange. --site takes each part from the kit to its place on the page.
      --------------------------------------------------------------------- */
   .kit {
     --site: 0;
     --kit: 1;
     --shade: 10cqw;
-    --lit: clamp(0, calc(var(--kit) * 4 - 3), 1);
 
     container-type: size;
-    font-family: "Lato", var(--font-sans);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 500;
     color: var(--kit-ink);
   }
 
@@ -690,8 +694,9 @@
     height: 3.6cqw;
     padding-inline: 1.4cqw;
     border-radius: 1.1cqw 1.1cqw 0 0;
-    background: var(--kit-ink);
-    color: var(--kit-pale);
+    background: #F8F8F9;
+    color: var(--kit-ink);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--kit-ink) 14%, transparent);
     font-size: 1.25cqw;
     font-weight: 400;
     line-height: 1;
@@ -714,7 +719,7 @@
     margin-inline: auto;
     padding: 0.7cqw 0;
     border-radius: 2cqw;
-    background: color-mix(in srgb, var(--kit-pale) 14%, transparent);
+    background: var(--kit-pale);
     text-align: center;
     translate: -1.6cqw 0;
   }
@@ -735,9 +740,10 @@
     top: 18%;
     left: 4%;
     width: 36cqw;
-    font-size: 5.8cqw;
-    line-height: 1;
-    letter-spacing: -0.035em;
+    font-size: 4.9cqw;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    word-spacing: 0.05em;
   }
 
   .kit__lead {
@@ -761,6 +767,8 @@
     height: auto;
   }
 
+  .kit b { font-weight: inherit; }
+
   .kit__type b {
     position: absolute;
     inset: 0;
@@ -780,7 +788,33 @@
     opacity: calc(var(--site) * 2 - 1);
   }
 
-  .kit__ink svg { padding: 1.8cqw; }
+  .kit__ink span {
+    position: absolute;
+    top: 2cqw;
+    left: 2cqw;
+    font-size: 1.9cqw;
+    line-height: 1.2;
+    color: var(--kit-pale);
+  }
+
+  /* A dimmer: the orange follows the lamp. */
+  .morph em {
+    position: absolute;
+    overflow: clip;
+    border-radius: 99px;
+    background: #2C2C31;
+  }
+
+  .morph em::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--kit-primary);
+    transform: translateX(calc((1 - var(--lit)) * -80% - 8%));
+  }
+
+  .kit__ink em { inset: auto 2cqw 2cqw; height: 4.4cqw; }
 
   /* The lamp swings in with its tile and comes on as the kit falls in place. */
   .kit__lit { opacity: var(--lit); }
@@ -832,11 +866,12 @@
     .kit__bar span { flex-basis: 44cqw; padding-block: 1.2cqw; }
     > .kit__sheet { border-bottom-left-radius: 2cqw; border-bottom-right-radius: 2cqw; }
     .kit__nav { top: 5.4%; right: 5%; gap: 4cqw; font-size: 2.6cqw; }
-    .kit__head { top: 52.4%; left: 5%; width: 62cqw; font-size: 8.6cqw; }
+    .kit__head { top: 52.4%; left: 5%; width: 62cqw; font-size: 7.8cqw; }
     .kit__lead { top: 53.2%; left: 68cqw; width: 28cqw; font-size: 2.4cqw; }
     .kit__type b { font-size: 15cqw; }
     .kit__type p { inset: 3.2cqw auto auto 3.2cqw; width: 38cqw; font-size: 2.8cqw; }
-    .kit__ink svg { padding: 1.4cqw; }
+    .kit__ink span { top: 3.2cqw; left: 3.2cqw; font-size: 3cqw; }
+    .kit__ink em { inset: auto 3.2cqw 2.4cqw; height: calc(9cqw - 4.6cqw * var(--site)); }
 
     .kit__primary b {
       top: calc(5cqw - 1.6cqw * var(--site));
@@ -845,7 +880,7 @@
     }
   }
 
-  /* ---- The phone version: the same parts in one column. */
+  /* ---- The app: the same lamp, shade and dimmer, in the dark. */
   .morph__phone {
     container-type: size;
     position: absolute;
@@ -853,77 +888,67 @@
     top: 0;
     left: 0;
     overflow: clip;
-    border: 5px solid var(--kit-ink);
+    border: 4px solid #2C2C31;
     border-radius: 26px;
-    background: var(--kit-page);
-    color: var(--kit-ink);
-    font-family: "Lato", var(--font-sans);
-    font-weight: 700;
-  }
-
-  .phone__page {
-    display: grid;
-    gap: 3.4cqw;
-    padding: 7cqw 6cqw 6cqw;
-    transform: translateY(calc(var(--read) * (100cqh - 100%)));
-  }
-
-  .phone__page svg { display: block; }
-
-  .phone__nav { display: flex; align-items: center; justify-content: space-between; }
-  .phone__nav svg { width: 27cqw; }
-
-  .phone__nav svg + svg {
-    width: 9cqw;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-  }
-
-  .phone__head {
-    margin-block: 5cqw 2cqw;
-    font-size: 14.5cqw;
-    line-height: 1;
-    letter-spacing: -0.035em;
-  }
-
-  .phone__room,
-  .phone__primary,
-  .phone__note,
-  .phone__lamps { width: 100%; border-radius: 4.5cqw; }
-
-  .phone__room { aspect-ratio: 0.95; }
-
-  .phone__primary {
-    position: relative;
-    height: 40cqw;
-    padding: 6cqw;
-    background: var(--kit-primary);
-    font-size: 8.6cqw;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-
-  .phone__primary i {
-    position: absolute;
-    right: 6cqw;
-    bottom: 0;
-    width: 34cqw;
-    height: 17cqw;
-    border-radius: 17cqw 17cqw 0 0;
     background: var(--kit-ink);
-    color: var(--kit-pale);
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+    font-weight: 500;
   }
 
-  .phone__primary svg {
+  .phone__room {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
     width: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    height: 76cqh;
+    mask-image: linear-gradient(#000 70%, transparent);
   }
 
-  .phone__note { padding: 6cqw; background: var(--kit-pale); font-size: 6.4cqw; line-height: 1.3; }
-  .phone__lamps { aspect-ratio: 1.7; padding: 8cqw; background: var(--kit-ink); }
+  .phone__top {
+    position: absolute;
+    inset: 7cqw 7cqw auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 5.6cqw;
+    line-height: 1;
+  }
+
+  .phone__top b { font-weight: inherit; }
+  .phone__top svg { width: 23cqw; }
+
+  .phone__panel {
+    position: absolute;
+    inset: auto 5cqw 5cqw;
+    display: grid;
+    gap: 5cqw;
+    padding: 6cqw 5cqw 5cqw;
+    border-radius: 7cqw;
+    background: #1D1D20;
+  }
+
+  .phone__panel p { font-size: 6.6cqw; line-height: 1; }
+  .morph .phone__panel em { position: relative; height: 19cqw; border-radius: 5cqw; background: #36363C; }
+
+  .phone__modes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 5.2cqw;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .phone__modes span { position: relative; padding-block: 4cqw; }
+
+  .phone__modes::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% / 3);
+    border-radius: 4cqw;
+    background: #3C3C43;
+    transform: translateX(calc(var(--read) * 200%));
+  }
 }

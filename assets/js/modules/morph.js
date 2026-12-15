@@ -8,8 +8,8 @@
  *   kit     the block shrinks to its place and the other parts join it
  *   site    the same parts move to where they sit on the page
  *   window  the page settles into a browser window on the brand's own ground
- *   phone   the phone version comes up beside it and scrolls; the ground sets
- *           again, so the section ends on the page it started on
+ *   phone   the app comes up beside it and dims the lamp, on the site as
+ *           well; the ground sets again, so the section ends on the page it started on
  *
  * Upright windows get a taller page. Without motion the CSS shows the finished
  * kit and a still of the website, and this does nothing.

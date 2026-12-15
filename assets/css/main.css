@@ -5,7 +5,7 @@
 
 @layer reset, tokens, base, layout, components, utilities;
 
-@import url("fonts.css?v=822f2c21");
+@import url("fonts.css?v=29e194e8");
 @import url("reset.css?v=aaf18333");
 @import url("tokens.css?v=83999f2f");
 @import url("base.css?v=3807ec17");
@@ -34,7 +34,7 @@
 @import url("components/case.css?v=a190be71");
 @import url("components/brand.css?v=ac5cc3de");
 @import url("components/work.css?v=a3d4927f");
-@import url("components/showcase.css?v=92e6b5bc");
+@import url("components/showcase.css?v=205cbbf1");
 /* Last of the components: it is the one place that says what a headline is
    made of, and has to win over each component's own font-weight. */
 @import url("components/display.css?v=cd15903b");
