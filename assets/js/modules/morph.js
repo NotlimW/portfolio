@@ -2,13 +2,14 @@
  * morph.js — Brand: one set of shapes that the scroll turns from a message
  * into a system and then into a website.
  *
- * Five moves across the pin:
- *   words   the block warms up, sharpens and rounds its corners, as its words
- *           are read
+ * The moves across the pin:
+ *   words   the colour rises over the page as a half circle, the words come
+ *           into focus and the block rounds its corners
  *   kit     the block shrinks to its place and the other parts join it
  *   site    the same parts move to where they sit on the page
  *   window  the page settles into a browser window on the brand's own ground
- *   phone   the phone version comes up beside it, and scrolls with the rest
+ *   phone   the phone version comes up beside it and scrolls; the ground sets
+ *           again, so the section ends on the page it started on
  *
  * Upright windows get a taller page. Without motion the CSS shows the finished
  * kit and a still of the website, and this does nothing.
@@ -56,22 +57,23 @@ const TALL = {
 /* Where each part comes in from, in windows, and how late. */
 const ENTRY = {
   primary: [0, 0, 0],
-  photo: [0.9, 0.12, 0.1],
-  logo: [-0.7, 0, 0.2],
-  type: [-0.7, 0, 0.27],
-  ink: [0.1, 0.95, 0.34],
+  photo: [1.1, 0.12, 0.1],
+  logo: [-1.1, 0, 0.2],
+  type: [-1.1, 0, 0.27],
+  ink: [0.1, 1.1, 0.34],
 };
 
 /* [from, to] of every move, as shares of the pinned stretch. */
 const MOVES = {
-  warm: [0.01, 0.1],
+  warm: [0, 0.11],
   clear: [0.08, 0.17],
-  round: [0.15, 0.24],
-  kit: [0.26, 0.46],
-  site: [0.54, 0.68],
-  window: [0.72, 0.84],
-  phone: [0.77, 0.89],
-  read: [0.89, 1],
+  round: [0.15, 0.23],
+  kit: [0.25, 0.43],
+  site: [0.5, 0.62],
+  window: [0.66, 0.77],
+  phone: [0.71, 0.82],
+  read: [0.82, 0.96],
+  leave: [0.9, 0.99],
 };
 
 const cleanups = [];
@@ -146,6 +148,8 @@ export function init(root = document) {
         from = [inset - box.x, inset - box.y, vw - inset * 2, vh - inset * 2];
         radius = lerp(round * Math.min(vw, vh) * 0.026, r, k);
         el.style.setProperty("--kit", k.toFixed(3));
+        const reach = smooth(at.warm) * Math.hypot(vw / 2, vh) * 1.01;
+        tile.style.clipPath = at.warm < 1 ? `circle(${reach.toFixed(1)}px at 50% 100%)` : "none";
       }
       const [x, y, w, h] = from.map((v, i) => lerp(lerp(v, b[i], k), c[i], site));
       tile.style.width = `${w.toFixed(1)}px`;
@@ -161,11 +165,11 @@ export function init(root = document) {
 
     const vars = {
       "--warm": at.warm, "--clear": at.clear, "--round": at.round, "--site": site,
-      "--window": framed, "--read": smooth(at.read),
+      "--window": framed, "--ground": framed * (1 - smooth(at.leave)), "--read": smooth(at.read),
     };
     for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v.toFixed(3));
 
-    const now = p < 0.34 ? 0 : p < 0.6 ? 1 : 2;
+    const now = p < 0.32 ? 0 : p < 0.55 ? 1 : 2;
     if (now !== active) {
       active = now;
       texts.forEach((t, i) => t.toggleAttribute("data-active", i === now));

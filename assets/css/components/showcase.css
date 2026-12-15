@@ -510,6 +510,8 @@
 
   @media (min-width: 64rem) {
     .morph__text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Room for the menu button. */
+    .morph__text p { max-width: min(42ch, 100% - 5rem); }
   }
 
   .morph__still {
@@ -532,10 +534,11 @@
 
   .morph[data-live] {
     --window: 0;
+    --ground: 0;
     --read: 0;
     position: relative;
     z-index: 1;
-    height: 620svh;
+    height: 680svh;
 
     .morph__pin {
       position: sticky;
@@ -575,7 +578,7 @@
       inset: 0;
       display: block;
       overflow: clip;
-      background: color-mix(in srgb, var(--kit-pale) calc(var(--window) * 100%), transparent);
+      background: color-mix(in srgb, var(--kit-pale) calc(var(--ground) * 100%), transparent);
     }
 
     .morph__ground::before {
@@ -587,7 +590,7 @@
       aspect-ratio: 2;
       border-radius: 100vmax 100vmax 0 0;
       background: var(--kit-primary);
-      transform: translate(-50%, calc((1 - var(--window)) * 101%));
+      transform: translate(-50%, calc((1 - var(--ground)) * 101%));
     }
 
     .morph__phone { display: block; }
@@ -607,7 +610,7 @@
     .morph__words {
       position: absolute;
       z-index: 2;
-      left: var(--page-inline);
+      left: calc(max(0px, (100% - var(--grid-max)) / 2) + var(--page-inline));
       bottom: 6.5rem;
       display: grid;
       font-family: "Lato", var(--font-sans);
@@ -674,6 +677,8 @@
   .kit > .kit__sheet {
     inset: 0;
     border-radius: 0 0 1.1cqw 1.1cqw;
+    /* Keeps its edge when the ground has gone. */
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--kit-ink) calc(var(--window) * 14%), transparent);
     background: var(--kit-page);
     opacity: var(--site);
   }
@@ -816,11 +821,6 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-
-  /* It opens the scene as a plain grey block and warms up. */
-  .morph[data-live] .kit > .kit__primary {
-    background: color-mix(in oklab, var(--kit-primary) calc(var(--warm, 0) * 100%), var(--c-grey-200));
   }
 
   /* The tablet page: the picture on top, everything a size up. */
