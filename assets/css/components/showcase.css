@@ -1,37 +1,43 @@
 /* ==========================================================================
    SHOWCASE — Systems and Brand & web on the home page
-   Systems is pinned and plays with the scroll. Brand is three cards that
+   Systems is one pinned stage that plays with the scroll. Brand is three cards that
    pile up. Two different shapes, so the sections don't repeat a template.
    ========================================================================== */
 @layer components {
 
   /* ==========================================================================
      SYSTEMS
+     One wide stage, pinned. The scroll opens it, plays each scene (--t) and
+     pulls the next one up over the last (--in). Nothing runs on a timer.
      Without the pin (reduced motion, very low screens) the steps are a plain
-     stack with every scene finished: --t defaults to 1.
+     stack with every scene finished: the variables default to 1.
      ========================================================================== */
+
+  .sys { --open: 1; }
 
   .sys__frame {
     display: grid;
-    gap: var(--sp-16);
+    gap: var(--sp-12);
   }
 
   .sys__step {
     --t: 1;
+    --in: 1;
     display: grid;
-    gap: var(--sp-6);
+    gap: var(--sp-4);
   }
 
   .sys__text {
+    position: relative;
     display: grid;
-    gap: var(--sp-2);
+    gap: var(--sp-1);
     align-content: start;
   }
 
   .sys__name {
-    font-size: var(--fs-h2);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
     line-height: var(--lh-heading);
-    letter-spacing: var(--tr-heading);
   }
 
   .sys__name button {
@@ -47,153 +53,119 @@
   }
 
   .sys__what {
-    max-width: var(--measure-tight);
+    max-width: 44ch;
     font-size: var(--fs-small);
     line-height: var(--lh-body);
+    color: var(--text-muted);
   }
 
   .sys__scene {
     container-type: size;
     position: relative;
     overflow: clip;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     border-radius: var(--r-xl);
     background: var(--c-grey-200);
     color: var(--c-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .sys__scene { aspect-ratio: 2; }
   }
 
   /* ---------------------------------------------------------------------
      ---- Pinned -----------------------------------------------------------
      --------------------------------------------------------------------- */
   @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
-    .sys { height: 360svh; }
+    .sys { height: 480svh; }
 
     .sys__pin {
       position: sticky;
       top: 0;
-      display: grid;
-      align-items: center;
       height: 100svh;
       /* Lands into the pin and leaves it softly (--catch, scene.js). */
       translate: 0 var(--catch, 0px);
     }
 
-    .sys__scene {
-      opacity: 0;
-      transition: opacity var(--d-short) var(--e-micro);
+    .sys__frame {
+      grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+      gap: var(--sp-4);
+      height: 100%;
+      /* The foot is the dock's. */
+      padding-block: var(--sp-8) 7rem;
     }
 
-    .sys__step[data-active] .sys__scene { opacity: 1; }
+    .sys__step { display: contents; }
 
-    /* Phones and tablets: scene above, its text below, all in one place. */
+    .sys__scene {
+      --shut: calc((1 - var(--open)) * 16%);
+      grid-area: 1 / 1;
+      aspect-ratio: auto;
+      /* The first scene opens from its middle, the others rise over it. */
+      clip-path: inset(calc((1 - var(--in)) * 100%) var(--shut) 0 round var(--r-xl));
+    }
+
+    .sys__text {
+      grid-area: 2 / 1;
+      padding-top: var(--sp-3);
+    }
+
+    /* The step's own hairline, filled by its scene. */
+    .sys__text::before,
+    .sys__text::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .sys__text::after {
+      background: var(--text);
+      transform: scaleX(var(--t));
+      transform-origin: 0 50%;
+    }
+
+    /* Phones and tablets: one text at a time under the stage. */
     @media (max-width: 63.99rem) {
-      .sys { height: 320svh; }
-
-      .sys__step {
-        grid-area: 1 / 1;
-        grid-template-rows: auto auto;
-        align-content: start;
-      }
-
-      .sys__scene {
-        order: -1;
-        aspect-ratio: auto;
-        height: min(48svh, 92vw);
-      }
-
-      .sys__step:not([data-active]) { pointer-events: none; }
+      .sys__frame { padding-top: var(--sp-16); }
 
       .sys__text {
-        min-height: 8.5rem;
+        min-height: 6.5rem;
         opacity: 0;
         transition: opacity var(--d-micro) var(--e-micro);
       }
 
       .sys__step[data-active] .sys__text { opacity: 1; }
+      .sys__step:not([data-active]) .sys__text { pointer-events: none; }
     }
 
-    /* Wide: the three texts stay in view and the scene beside them changes. */
+    /* Wide: the three texts in a row, small, the current one in full ink. */
     @media (min-width: 64rem) {
-      .sys__frame {
-        position: relative;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 0 var(--sp-16);
-        align-content: center;
-        min-height: min(76svh, 46rem);
-      }
+      .sys__frame { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-8); }
+      .sys__scene { grid-area: 1 / 1 / 2 / -1; }
+      .sys__step:nth-child(2) .sys__text { grid-column: 2; }
+      .sys__step:nth-child(3) .sys__text { grid-column: 3; }
 
-      .sys__step { display: contents; }
-
-      .sys__text {
-        position: relative;
-        grid-column: 1;
-        grid-template-rows: auto 0fr;
-        gap: 0;
-        padding-block: var(--sp-4);
+      .sys__text > * {
         color: var(--text-muted);
-        transition:
-          grid-template-rows var(--d-sweep) var(--e-micro),
-          color var(--d-short) var(--e-micro);
+        transition: color var(--d-short) var(--e-micro);
       }
 
-      .sys__what {
-        min-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: opacity var(--d-micro) var(--e-micro);
-      }
-
-      .sys__what::before { content: ""; display: block; height: var(--sp-3); }
-
-      .sys__step[data-active] .sys__text {
-        grid-template-rows: auto 1fr;
-        color: var(--text);
-      }
-
-      .sys__step[data-active] .sys__what { opacity: 1; }
-
-      /* One hairline, under the open step: it fills as the scene plays. */
-      .sys__text::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: 1px;
-        max-width: var(--measure-tight);
-        background: var(--text);
-        opacity: 0;
-        transform: scaleX(var(--t));
-        transform-origin: 0 50%;
-        transition: opacity var(--d-micro) var(--e-micro);
-      }
-
-      .sys__step[data-active] .sys__text::after { opacity: 1; }
-
-      .sys__scene {
-        position: absolute;
-        inset-block: 0;
-        right: var(--page-inline);
-        width: calc((100% - 2 * var(--page-inline) - var(--sp-16)) * 7 / 12);
-        aspect-ratio: auto;
-      }
+      .sys__step[data-active] .sys__text > * { color: var(--text); }
     }
   }
 
   /* ==========================================================================
      SCENES
-     All three are built the same way: one picture fills the stage, one white
-     control sits at the foot of it. --pick is the choice (0, 1, 2), moved by
-     the scroll; the picture answers to it.
+     Sizes are in cqmin from the middle of the stage, so they hold on a wide
+     stage and on a square one. --k is a scene's own pace.
      ========================================================================== */
-  .sys__scene > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 
+  /* The white control at the foot of a scene. --pick is the choice. */
   .sc-pick {
     position: absolute;
+    z-index: 3;
     left: 50%;
     bottom: 4cqmin;
     display: grid;
@@ -213,7 +185,7 @@
   .sc-pick span {
     position: relative;
     grid-row: 1;
-    padding: var(--sp-3) var(--sp-4);
+    padding: var(--sp-3) clamp(var(--sp-2), 2cqw, var(--sp-4));
     text-align: center;
   }
 
@@ -228,88 +200,185 @@
   .sc-pick span:nth-child(1) { grid-column: 1; }
   .sc-pick span:nth-child(2) { grid-column: 2; }
   .sc-pick span:nth-child(3) { grid-column: 3; }
+  .sc-pick span:nth-child(4) { grid-column: 4; }
 
-  /* ---- One picture, every format. The frame is a crop of the same photo. */
-  .sc-crop {
-    --a: clamp(0, calc((var(--t) - 0.3) * 6), 1);
-    --b: clamp(0, calc((var(--t) - 0.72) * 6), 1);
-    --pick: calc(var(--a) + var(--b));
-    --w: calc(86cqmin - 30cqmin * var(--a) - 12.1cqmin * var(--b));
-    --h: calc(48.4cqmin + 21.6cqmin * var(--a) + 8cqmin * var(--b));
+  /* ---- One picture fans out into every format. */
+  .sc-formats {
+    --l: clamp(0, calc((var(--t) - 0.18) * 1.5), 1);
+    --k: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
   }
 
-  .sc-crop > img { object-position: 49.5% 50%; }
-  /* What falls outside the format fades into the paper. */
-  .sc-crop > img:first-child { opacity: 0.2; }
-
-  .sc-crop > .sc-crop__frame {
-    clip-path: inset(
-      calc(44% - var(--h) / 2) calc(50% - var(--w) / 2)
-      calc(56% - var(--h) / 2) round var(--r-lg)
-    );
-  }
-
-  /* ---- A comment on the picture, and the next version. */
-  .sc-note {
-    --say: clamp(0, calc((var(--t) - 0.2) * 8), 1);
-    --pick: clamp(0, calc((var(--t) - 0.62) * 5), 1);
-  }
-
-  .sc-note > img { object-position: 50% 18%; }
-
-  .sc-note::after {
-    content: "";
+  .sc-formats img {
     position: absolute;
     inset: 0;
-    background: var(--c-sun);
-    mix-blend-mode: multiply;
-    opacity: calc(var(--pick) * 0.32);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 49.5% 50%;
   }
 
-  .sc-note__bubble {
+  .sc-formats > img {
+    opacity: calc(1 - var(--k) * 0.82);
+    transform: scale(calc(1.12 - var(--t) * 0.12));
+  }
+
+  .sc-format {
     position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--w);
+    height: var(--h);
+    overflow: clip;
+    border-radius: var(--r-lg);
+    opacity: calc(var(--l) * 5);
+    transform:
+      translate(
+        calc(-50% + var(--x) * var(--k)),
+        calc(-50% + var(--y, 0cqmin) * var(--k))
+      )
+      scale(calc(0.8 + 0.2 * var(--k)));
+  }
+
+  .sc-format span {
+    position: absolute;
+    left: var(--sp-2);
+    bottom: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-pill);
+    background: var(--c-white);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-medium);
+    line-height: 1;
+  }
+
+  .sc-format--tall { --w: 43cqmin;   --h: 76.4cqmin; --x: -21.6cqmin; }
+  .sc-format--wide { --w: 40.8cqmin; --h: 23cqmin;   --x: 22.7cqmin; --y: -26.7cqmin; }
+  .sc-format--feed { --w: 40.8cqmin; --h: 51cqmin;   --x: 22.7cqmin; --y: 12.7cqmin; }
+
+  /* A wide stage has room for them side by side. */
+  @container (min-aspect-ratio: 9 / 5) {
+    .sc-format--tall { --w: 43.9cqmin; --h: 78cqmin; --x: -65cqmin; }
+    .sc-format--feed { --w: 52cqmin;   --h: 65cqmin; --x: -13cqmin; --y: 0cqmin; }
+    .sc-format--wide { --w: 70cqmin;   --h: 39.4cqmin; --x: 52cqmin; --y: 0cqmin; }
+  }
+
+  /* ---- Two comments on an ad, then the next version of it. */
+  .sc-notes {
+    --a: clamp(0, calc((var(--t) - 0.1) * 8), 1);
+    --b: clamp(0, calc((var(--t) - 0.3) * 8), 1);
+    --l: clamp(0, calc((var(--t) - 0.52) * 3), 1);
+    --k: calc(var(--l) * var(--l) * (3 - 2 * var(--l)));
+    --pick: var(--k);
+    background: var(--c-grey-200);
+  }
+
+  .sc-ad {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 60cqmin;
+    height: 75cqmin;
+    overflow: clip;
+    border-radius: var(--r-lg);
+    background: var(--c-white);
+  }
+
+  .sc-ad img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .sc-ad p {
+    position: absolute;
+    inset: 4cqmin auto auto 4cqmin;
     z-index: 1;
-    left: 8cqw;
-    top: 12cqh;
-    padding: var(--sp-3) var(--sp-4);
-    border-radius: var(--r-xl) var(--r-xl) 0;
-    background: var(--c-ink);
-    color: var(--c-paper);
-    font-size: var(--fs-small);
-    line-height: 1.3;
-    opacity: var(--say);
-    transform: scale(calc(0.92 + 0.08 * var(--say)));
-    transform-origin: 100% 100%;
-  }
-
-  .sc-note .sc-pick { z-index: 1; }
-
-  /* ---- A headline that changes language. */
-  .sc-words {
-    --pick: clamp(0, calc((var(--t) - 0.45) * 4), 1);
-    background: var(--c-sun);
-  }
-
-  .sc-words__art {
-    position: absolute;
-    inset: 0 0 8cqmin;
-    display: grid;
-    place-content: center;
-    font-size: 17cqmin;
+    font-size: 4.4cqmin;
     font-weight: var(--fw-medium);
     line-height: 1;
     letter-spacing: var(--tr-heading);
   }
 
-  .sc-words__art span {
-    grid-area: 1 / 1;
-    opacity: calc(1 - var(--pick) * 2);
-    transform: translateY(calc(var(--pick) * -6cqmin));
+  /* The first version steps back as the second lands on it. */
+  .sc-ad--1 {
+    transform: translate(-50%, calc(-50% - 4cqmin * var(--k))) scale(calc(1 - 0.08 * var(--k)));
   }
 
-  .sc-words__art span + span {
-    opacity: calc(var(--pick) * 2 - 1);
-    transform: translateY(calc((1 - var(--pick)) * 6cqmin));
+  .sc-ad--2 {
+    transform: translate(-50%, calc(-50% + (1 - var(--k)) * 110cqh));
+  }
+
+  .sc-ad--2 p { font-size: 8.4cqmin; }
+
+  .sc-ad--2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--c-sun);
+    mix-blend-mode: multiply;
+    opacity: 0.4;
+  }
+
+  .sc-note {
+    position: absolute;
+    z-index: 2;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-xl);
+    background: var(--c-ink);
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    white-space: nowrap;
+    /* Solved, so it leaves as the new version lands. */
+    opacity: calc(var(--s) * (1 - var(--k)));
+    transform: scale(calc(0.9 + 0.1 * var(--s)));
+  }
+
+  .sc-note--a {
+    --s: var(--a);
+    left: 4cqw;
+    top: 50cqh;
+    border-bottom-right-radius: 0;
+    transform-origin: 100% 100%;
+  }
+
+  .sc-note--b {
+    --s: var(--b);
+    right: 4cqw;
+    top: 10cqh;
+    border-bottom-left-radius: 0;
+    transform-origin: 0 100%;
+  }
+
+  @container (min-aspect-ratio: 9 / 5) {
+    .sc-note--a { inset: 44cqh calc(50% + 24cqmin) auto auto; }
+    .sc-note--b { inset: 18cqh auto auto calc(50% + 25cqmin); }
+  }
+
+  /* ---- A headline rolls through its languages. */
+  .sc-reel {
+    --pick: calc(
+      clamp(0, (var(--t) - 0.12) * 6, 1)
+      + clamp(0, (var(--t) - 0.42) * 6, 1)
+      + clamp(0, (var(--t) - 0.72) * 6, 1)
+    );
+    background: var(--c-sun);
+  }
+
+  .sc-reel p {
+    --d: calc(var(--i) - var(--pick));
+    --off: max(var(--d), -1 * var(--d));
+    position: absolute;
+    inset: 46% 0 auto;
+    font-size: 13.4cqw;
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    letter-spacing: var(--tr-heading);
+    text-align: center;
+    white-space: nowrap;
+    opacity: max(0.1, 1 - var(--off) * 0.9);
+    transform: translateY(calc(-50% + var(--d) * 112%));
   }
 
   /* ==========================================================================
