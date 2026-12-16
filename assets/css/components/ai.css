@@ -120,6 +120,16 @@
     -webkit-mask-composite: source-in;
   }
 
+  /* The frames step back where the copy sits on them, so it stays readable. */
+  @media (min-width: 48rem) {
+    .ai-stage--end > .ai-reel {
+      /* The copy's left edge, at any screen width. */
+      --copy: calc(50% + min(50%, var(--grid-max) / 2) - var(--page-inline) - 23.4rem);
+      --fade-x: linear-gradient(90deg, transparent, #000 13%,
+        #000 calc(var(--copy) - 6rem), rgb(0 0 0 / 0.14) var(--copy), transparent);
+    }
+  }
+
   /* Drifts against the scroll and leans a touch with its speed. */
   .ai-stage > .ai-fig {
     display: flex;
