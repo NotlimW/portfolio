@@ -142,6 +142,9 @@ if (document.readyState === "loading") {
   clock();
 }
 
-window.addEventListener("pagehide", () => {
+// A page the browser keeps (persisted) comes back as it was left when the
+// visitor goes back, so it stays running. Only a page that is gone is torn down.
+window.addEventListener("pagehide", (event) => {
+  if (event.persisted) return;
   teardown.forEach((fn) => { try { fn?.(); } catch { /* nothing left to save */ } });
 });
