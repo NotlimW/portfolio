@@ -15,7 +15,7 @@
  * kit and a still of the website, and this does nothing.
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 
 const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 34rem)";
 
@@ -178,7 +178,7 @@ export function init(root = document) {
 
   const update = () => {
     if (!live.matches) return;
-    const rect = el.getBoundingClientRect();
+    const rect = rectOf(el);
     const vh = window.innerHeight;
     if (rect.bottom < -vh || rect.top > vh * 2) return;
     const p = clamp01(-rect.top / (rect.height - vh));

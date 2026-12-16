@@ -296,8 +296,7 @@ function drawField(instance) {
  * a synchronous layout per canvas. draw() reads every host's rect in one
  * batched pass before any instance writes anything.
  */
-function render(instance, rect) {
-  const viewportH = window.innerHeight;
+function render(instance, rect, { scrollX, scrollY, viewportH }) {
 
   // One viewport of headroom either side: enough that a canvas is always
   // allocated and drawn before it can be seen, without holding memory for
@@ -317,12 +316,12 @@ function render(instance, rect) {
   instance.rectTop = rect.top;
   // A host can slide its own slice of the field sideways (the projects ribbon
   // does, so the dots travel with the cards).
-  instance.left = rect.left + window.scrollX + (instance.host.particleShiftX || 0);
+  instance.left = rect.left + scrollX + (instance.host.particleShiftX || 0);
 
   // Page-space y of this canvas's top edge, minus the parallax lag.
-  const pageTop = rect.top + window.scrollY + slide;
+  const pageTop = rect.top + scrollY + slide;
   // A pinned host can hold its dots still vertically while it is pinned.
-  const originY = pageTop - window.scrollY * PARALLAX
+  const originY = pageTop - scrollY * PARALLAX
     - (instance.host.particleHoldY || 0) * (1 - PARALLAX);
 
   // Lattice phase: where the first column/row inside this window falls,
@@ -353,6 +352,8 @@ const draw = () => {
   // touch a style or a canvas attribute. See render()'s doc comment.
   const rects = instances.map((instance) => instance.host.getBoundingClientRect());
   const pins = instances.map((instance) => instance.pin?.getBoundingClientRect() || null);
+  // The scroll position too: reading it between writes costs as much.
+  const view = { scrollX: window.scrollX, scrollY: window.scrollY, viewportH: window.innerHeight };
   // Write phase.
   instances.forEach((instance, i) => {
     const pin = pins[i];
@@ -372,7 +373,7 @@ const draw = () => {
       const share = Number.isFinite(scene) ? scene : hold / travel;
       instance.host.particleShiftX = share * window.innerWidth * slide;
     }
-    render(instance, rects[i]);
+    render(instance, rects[i], view);
   });
 };
 

@@ -12,7 +12,7 @@
  * (--d: 1) shows every scene complete.
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 import { motionAllowed } from "./motion-prefs.js";
 
 const EASE = 0.12;
@@ -57,11 +57,17 @@ function tick() {
   if (moving) frame = requestAnimationFrame(tick);
 }
 
-const kick = () => { if (!frame) frame = requestAnimationFrame(tick); };
+/** Whether any scene is within a screen of the viewport. */
+const near = () => items.some(({ scene }) => {
+  const r = rectOf(scene);
+  return r.bottom > -window.innerHeight && r.top < window.innerHeight * 2;
+});
+
+const kick = () => { if (!frame && near()) frame = requestAnimationFrame(tick); };
 
 export function init(root = document) {
   if (!motionAllowed()) return () => {};
-  items = Array.from(root.querySelectorAll("[data-thread]")).map((el) => ({ el, d: 0 }));
+  items = Array.from(root.querySelectorAll("[data-thread]")).map((el) => ({ el, d: 0, scene: el.closest("[data-scene]") ?? el }));
   if (!items.length) return () => {};
 
   // All reads, then all writes.

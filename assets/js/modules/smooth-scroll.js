@@ -42,7 +42,27 @@ export const stop = () => lenis?.stop();
 export const start = () => lenis?.start();
 
 function broadcast(state) {
+  // Measure everything first: once the subscribers below start writing
+  // styles, every new measurement would make the browser redo its styles.
+  boxes.forEach((box, el) => measure(el));
   subscribers.forEach((cb) => cb(state));
+}
+
+const boxes = new Map();
+
+function measure(el) {
+  const rect = el.getBoundingClientRect();
+  boxes.set(el, { rect, frame: document.timeline.currentTime });
+  return rect;
+}
+
+/**
+ * Where an element is, measured once per frame and shared. For elements whose
+ * own box only moves with the page, not for ones a script moves mid-frame.
+ */
+export function rectOf(el) {
+  const box = boxes.get(el);
+  return box && box.frame === document.timeline.currentTime ? box.rect : measure(el);
 }
 
 function nativeState() {
@@ -91,4 +111,5 @@ export function destroy() {
   lenis = null;
   rafId = null;
   subscribers.clear();
+  boxes.clear();
 }

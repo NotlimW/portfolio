@@ -7,7 +7,7 @@
  * accessible name, so assistive tech reads it as one sentence, not 40 words.
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 import { prefersReducedMotion } from "./motion-prefs.js";
 
 let unsubscribe = null;
@@ -42,7 +42,7 @@ export function init(root = document) {
   }
 
   unsubscribe = onScroll(() => {
-    const rect = el.getBoundingClientRect();
+    const rect = rectOf(el);
 
     // Progress runs from the paragraph entering the lower third of the
     // viewport to it clearing the upper third.

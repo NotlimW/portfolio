@@ -39,7 +39,7 @@
  * The property is set on the scene element, so any descendant can read it.
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 import { motionAllowed } from "./motion-prefs.js";
 
 let unsubscribe = null;
@@ -120,7 +120,7 @@ export function init(root = document) {
     const viewportH = window.innerHeight;
 
     // Read every scene's box first, then write.
-    const rects = scenes.map(({ el }) => el.getBoundingClientRect());
+    const rects = scenes.map(({ el }) => rectOf(el));
 
     scenes.forEach((scene, i) => {
       const rect = rects[i];

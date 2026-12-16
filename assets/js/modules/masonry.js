@@ -14,7 +14,7 @@
  *   data-wall-extra                          left out on phones
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 import { motionAllowed, isTouch } from "./motion-prefs.js";
 
 /** Below this, the change is smaller than a pixel of travel. Don't pay for it. */
@@ -130,7 +130,7 @@ export function init(root = document) {
 
     // ---- Read pass. One measurement per grid, and nothing is written yet.
     for (const grid of grids) {
-      grid.top = grid.el.getBoundingClientRect().top;
+      grid.top = rectOf(grid.el).top;
     }
 
     // ---- Write pass. Nothing above is read again this frame.

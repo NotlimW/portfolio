@@ -17,11 +17,11 @@
  * fails to load the list is shown instead.
  */
 
-import { onScroll, scrollTo } from "./smooth-scroll.js";
+import { onScroll, rectOf, scrollTo } from "./smooth-scroll.js";
 import { prefersReducedMotion } from "./motion-prefs.js";
 import { refresh as refreshParticles } from "./particles.js";
 
-const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
 
 // Phones get portrait cards: on a tall screen a wide card is a thin strip
 // across the middle.
@@ -463,7 +463,7 @@ function build() {
 
 /* ---- Input -------------------------------------------------------------- */
 
-const travel = () => section.offsetHeight - window.innerHeight;
+const travel = () => rectOf(section).height - window.innerHeight;
 /* One full loop over the section: the first card is centred at the top of
    the section and comes round to the centre again at the bottom. */
 const loopLength = () => cards.length * STEP;
@@ -476,7 +476,7 @@ function wrap(x) {
 }
 
 function progressFromScroll() {
-  const rect = section.getBoundingClientRect();
+  const rect = rectOf(section);
   const t = travel();
   return t > 0 ? Math.min(1, Math.max(0, -rect.top / t)) : 0;
 }
@@ -638,7 +638,7 @@ function tick() {
   // The section's dot field travels sideways with the band, a little slower,
   // so the ground the cards stand on moves too.
   const shift = current * pxPerUnit * DOTS_DEPTH;
-  const hold = Math.min(travel(), Math.max(0, -section.getBoundingClientRect().top));
+  const hold = Math.min(travel(), Math.max(0, -rectOf(section).top));
   if (Math.abs(shift - (section.particleShiftX || 0)) > 0.25 || hold !== section.particleHoldY) {
     section.particleShiftX = shift;
     section.particleHoldY = hold;

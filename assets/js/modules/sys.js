@@ -15,7 +15,7 @@
  * and the CSS defaults (all 1) show every scene finished.
  */
 
-import { onScroll, scrollTo } from "./smooth-scroll.js";
+import { onScroll, rectOf, scrollTo } from "./smooth-scroll.js";
 
 const PINNED = "(prefers-reduced-motion: no-preference) and (min-height: 34rem)";
 
@@ -40,7 +40,7 @@ export function init(root = document) {
 
   const update = () => {
     if (!pinned.matches) return;
-    const rect = sys.getBoundingClientRect();
+    const rect = rectOf(sys);
     const viewportH = window.innerHeight;
     if (rect.bottom < -viewportH || rect.top > viewportH * 2) return;
 

@@ -20,7 +20,7 @@
  * Without motion the section never goes live, and the CSS leaves it out.
  */
 
-import { onScroll } from "./smooth-scroll.js";
+import { onScroll, rectOf } from "./smooth-scroll.js";
 import { motionAllowed } from "./motion-prefs.js";
 
 const GATHER_END = 0.42;  // share of the run by which a depth-1 picture has landed
@@ -57,7 +57,7 @@ export function init(root = document) {
   };
 
   const measure = () => {
-    const rect = wall.getBoundingClientRect();
+    const rect = rectOf(wall);
     const run = rect.height - window.innerHeight;
     progress = run > 0 ? clamp01(-rect.top / run) : 0;
   };
