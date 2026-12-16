@@ -217,23 +217,24 @@
     .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
-  /* ---- Capabilities in two columns ---------------------------------------
-     On desktop the list splits into two columns, read across in pairs. */
+  /* ---- Capabilities in three columns -------------------------------------
+     On desktop the list splits into three columns, read across. */
   @media (min-width: 64rem) {
     .capabilities .rows {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(2.5rem, 5vw, 5rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(2rem, 3.5vw, 4rem);
       border-top: 0;
     }
 
     .capabilities .row-item {
       grid-template-columns: minmax(0, 1fr);
+      align-content: start;
       row-gap: var(--sp-2);
     }
 
-    /* In two columns, the first pair carries the list's top rule. */
-    .capabilities .row-item:nth-child(-n + 2) { border-top: 1px solid var(--line); }
+    /* The first row carries the list's top rule. */
+    .capabilities .row-item:nth-child(-n + 3) { border-top: 1px solid var(--line); }
   }
 
   /* ==========================================================================
