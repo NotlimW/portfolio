@@ -30,6 +30,8 @@
   .capabilities {
     position: relative;
     overflow: clip;
+    /* The list carries on from the introduction above it. */
+    padding-top: calc(var(--section-y) * 0.6);
   }
 
   /* ==========================================================================

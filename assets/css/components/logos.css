@@ -7,8 +7,7 @@
 
   .clients {
     position: relative;
-    /* More air above: it follows the project carousel, whose captions sit
-       low in its last screen. */
+    /* More air above: it follows a full screen picture. */
     padding-block: clamp(5rem, 12vw, 10rem) clamp(2.5rem, 6vw, 5rem);
   }
 
