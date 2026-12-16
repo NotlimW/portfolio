@@ -42,6 +42,7 @@ const PAGES = [
   "about/index.html",
   "contact/index.html",
   "work/aros-auto/index.html",
+  "work/strategy-hub/index.html",
   "brand/index.html",
   "404.html",
 ];

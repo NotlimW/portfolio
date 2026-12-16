@@ -1,0 +1,167 @@
+/* ==========================================================================
+   STRATEGY HUB — the case at work/strategy-hub/. It is built on case.css;
+   this file holds what only this case has: films beside text, the sound
+   button, the brief's lifecycle and the design notes.
+   ========================================================================== */
+@layer components {
+
+  /* ---- Films and stills of the app --------------------------------------- */
+  .cs-shot--ui {
+    aspect-ratio: 16 / 10;
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-card);
+  }
+  .cs-shot--ui img,
+  .cs-shot--ui video { display: block; object-position: 50% 0; }
+  .cs-shot--film { aspect-ratio: 16 / 9; }
+  .cs-shot--loop { aspect-ratio: 4 / 3; }
+
+  .cs-sound {
+    position: absolute;
+    right: var(--sp-3);
+    bottom: var(--sp-3);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 2.25rem;
+    padding: 0 var(--sp-3);
+    border: 0;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-size: var(--fs-small);
+    line-height: 1;
+    color: var(--c-paper);
+    background: color-mix(in oklab, var(--c-ink) 78%, transparent);
+    cursor: pointer;
+    transition: scale var(--d-micro) var(--e-micro), background-color var(--d-micro) var(--e-micro);
+  }
+  /* The finger gets more than the eye sees. */
+  .cs-sound::after { content: ""; position: absolute; inset: -0.5rem; }
+  .cs-sound:active { scale: 0.97; }
+  .cs-sound svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cs-sound[aria-pressed="false"] .on,
+  .cs-sound[aria-pressed="true"] .off { display: none; }
+
+  @media (hover: hover) {
+    .cs-sound:hover { background: var(--c-ink); }
+  }
+
+  /* On a phone the film is small: the icon alone, the words for screen readers. */
+  @media (max-width: 47.99rem) {
+    .cs-sound { right: var(--sp-2); bottom: var(--sp-2); min-height: 2rem; padding: 0 var(--sp-2); }
+    .cs-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+
+  /* ---- A film beside its text, every other one mirrored ------------------ */
+  .cs-row { display: grid; gap: var(--sp-6); align-items: center; }
+  .cs-gallery:has(.cs-row, .cs-dgroup) { row-gap: clamp(var(--sp-12), 6vw, 5rem); }
+
+  @media (min-width: 64rem) {
+    .cs-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(var(--sp-8), 5vw, var(--sp-24)); }
+    .cs-row--flip { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+    .cs-row--flip .cs-row__text { order: 2; }
+    .cs-row .t-body-l { font-size: clamp(1rem, 1.15vw, 1.2rem); }
+  }
+
+  /* ---- How the parts nest ------------------------------------------------ */
+  .cs-models { display: grid; gap: clamp(var(--sp-8), 4vw, var(--sp-12)); margin-top: clamp(var(--sp-12), 6vw, var(--sp-24)); }
+  .cs-models .cs-split { margin-block: 0; }
+
+  .cs-model { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  .cs-model li {
+    padding: 0.5em 1em;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+  }
+
+  /* ---- The lifecycle: one line, in the app's own status colours ---------- */
+  .cs-life {
+    --hub-todo: #A3A19B;
+    --hub-doing: #3B82F6;
+    --hub-ours: #7C3AED;
+    --hub-client: #3FB96B;
+    --hub-editing: #F5B73B;
+    --hub-archive: #6B6157;
+
+    padding: clamp(var(--sp-6), 2.5vw, var(--sp-8));
+    border-radius: var(--r-xl);
+    background: var(--bg-warm);
+  }
+
+  .cs-life__steps { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+  .cs-life__steps li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-1);
+    padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
+  }
+  .cs-life__steps li::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--step);
+    transform-origin: top;
+  }
+  .cs-life__steps strong { font-weight: var(--fw-medium); }
+  .cs-life__steps .muted { font-size: var(--fs-small); line-height: 1.45; }
+
+  .cs-life__steps li:nth-child(1) { --step: var(--hub-todo); }
+  .cs-life__steps li:nth-child(2) { --step: var(--hub-doing); }
+  .cs-life__steps li:nth-child(3) { --step: var(--hub-ours); }
+  .cs-life__steps li:nth-child(4) { --step: var(--hub-client); }
+  .cs-life__steps li:nth-child(5) { --step: var(--hub-editing); }
+  .cs-life__steps li:nth-child(6) { --step: var(--hub-archive); }
+  .cs-life__steps li:nth-child(7) { --step: var(--hub-ours); }
+
+  .cs-life__loop { margin: var(--sp-6) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+
+  @media (min-width: 64rem) {
+    .cs-life__steps { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3); }
+    .cs-life__steps li { padding: var(--sp-4) var(--sp-2) 0 0; }
+    .cs-life__steps li::before { inset: 0 0 auto 0; width: auto; height: 3px; transform-origin: left; }
+  }
+
+  /* The line draws itself, step by step, the first time it is seen. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-ready [data-life]:not(.is-in) li { opacity: 0; }
+    .reveal-ready [data-life]:not(.is-in) li::before { transform: scaleY(0); }
+    [data-life] li { transition: opacity var(--d-short) var(--e-reveal) calc(var(--i) * 80ms); }
+    [data-life] li::before { transition: transform var(--d-sweep) var(--e-reveal) calc(var(--i) * 80ms); }
+
+    @media (min-width: 64rem) {
+      .reveal-ready [data-life]:not(.is-in) li::before { transform: scaleX(0); }
+    }
+  }
+
+  /* ---- Design notes ------------------------------------------------------ */
+  .cs-dgroup { display: grid; gap: var(--sp-4); align-items: start; }
+  .cs-dgroup > .t-label { color: var(--text-muted); }
+  .cs-principles { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+  .cs-principles li { display: grid; align-content: start; gap: var(--sp-2); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .cs-principles strong { font-weight: var(--fw-medium); }
+  .cs-principles span { line-height: 1.5; }
+
+  .cs-trio { display: grid; gap: clamp(var(--sp-4), 2vw, var(--sp-6)); }
+  .cs-trio p { margin: var(--sp-3) 0 0; }
+
+  @media (min-width: 48rem) {
+    .cs-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-8); }
+    .cs-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 64rem) {
+    .cs-dgroup { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(var(--sp-8), 5vw, var(--sp-24)); }
+  }
+
+  .cs-proof { margin: 0; max-width: 48ch; }
+  .cs-credits { margin: 0; max-width: 72ch; line-height: 1.5; }
+}

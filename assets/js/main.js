@@ -36,6 +36,7 @@ import * as brand from "./modules/brand.js";
 import * as work from "./modules/work.js";
 import * as wall from "./modules/wall.js";
 import * as counter from "./modules/counter.js";
+import * as films from "./modules/films.js";
 import * as track from "./modules/track.js";
 import * as sys from "./modules/sys.js";
 import * as morph from "./modules/morph.js";
@@ -64,6 +65,7 @@ const modules = [
   projects,
   masonry,
   viewer,           // after masonry: it opens the tiles where the columns put them
+  films,
   track,
   counter,
   cursor,
